@@ -89,7 +89,7 @@ class SponsorController extends AbstractController
     }
 
     #[Route('/widget/info/{id}', name: 'dmkclub_sponsor_widget_info', requirements: ['id' => '\d+'])]
-    #[Template]
+    #[Template('@DMKClubSponsor/Sponsor/widget/info.html.twig')]
     #[AclAncestor('dmkclub_sponsor_view')]
     public function infoAction(Sponsor $entity)
     {
@@ -121,7 +121,7 @@ class SponsorController extends AbstractController
 
     #[Route('/widget/sponsor-info/{id}/channel/{channelId}', name: 'dmkclub_sponsor_widget_sponsor_info', requirements: ['id' => '\d+', 'channelId' => '\d+'])]
     #[ParamConverter('channel', class: \Oro\Bundle\ChannelBundle\Entity\Channel::class, options: ['id' => 'channelId'])]
-    #[Template]
+    #[Template('@DMKClubSponsor/Sponsor/widget/sponsorInfo.html.twig')]
     #[AclAncestor('orocrm_magento_customer_view')]
     public function sponsorInfoAction(Sponsor $entity, Channel $channel)
     {
