@@ -34,16 +34,16 @@ class PRContactController extends AbstractController
     }
 
 	#[Route('/', name: 'dmkclub_prcontact_index')]
-	#[Template]
+	#[Template('@DMKClubPublicRelation/PRContact/index.html.twig')]
 	#[AclAncestor('dmkclub_prcontact_view')]
 	public function indexAction() {
 		return [
-				'entity_class' => $this->container->getParameter ( 'dmkclub.prcontact.entity.class' )
+				'entity_class' => $this->getParameter ( 'dmkclub.prcontact.entity.class' )
 		];
 	}
 
 	#[Route('/view/{id}', name: 'dmkclub_prcontact_view', requirements: ['id' => '\d+'])]
-	#[Template]
+	#[Template('@DMKClubPublicRelation/PRContact/view.html.twig')]
 	#[Acl(id: 'dmkclub_prcontact_view', type: 'entity', permission: 'VIEW', class: \DMKClub\Bundle\PublicRelationBundle\Entity\PRContact::class)]
 	public function viewAction(PRContact $entity) {
 		return [
@@ -52,7 +52,7 @@ class PRContactController extends AbstractController
 	}
 
 	#[Route('/widget/info/{id}', name: 'dmkclub_prcontact_widget_info', requirements: ['id' => '\d+'])]
-	#[Template]
+	#[Template('@DMKClubPublicRelation/PRContact/widget/info.html.twig')]
 	#[AclAncestor('dmkclub_prcontact_view')]
 	public function infoAction(PRContact $entity)
 	{
@@ -75,7 +75,7 @@ class PRContactController extends AbstractController
      * Update p/r contact form
      */
     #[Route('/update/{id}', name: 'dmkclub_prcontact_update', requirements: ['id' => '\d+'], defaults: ['id' => 0])]
-    #[Template]
+    #[Template('@DMKClubPublicRelation/PRContact/update.html.twig')]
     #[Acl(id: 'dmkclub_prcontact_update', type: 'entity', permission: 'EDIT', class: \DMKClub\Bundle\PublicRelationBundle\Entity\PRContact::class)]
     public function updateAction(PRContact $entity, Request $request)
     {

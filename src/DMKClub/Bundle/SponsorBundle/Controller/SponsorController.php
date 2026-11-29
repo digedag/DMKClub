@@ -37,7 +37,7 @@ class SponsorController extends AbstractController
     }
 
 	#[Route('/', name: 'dmkclub_sponsor_index')]
-	#[Template]
+	#[Template('@DMKClubSponsor/Sponsor/index.html.twig')]
 	#[AclAncestor('dmkclub_sponsor_view')]
 	public function indexAction()
 	{
@@ -58,7 +58,7 @@ class SponsorController extends AbstractController
      * Update sponsor form
      */
     #[Route('/update/{id}', name: 'dmkclub_sponsor_update', requirements: ['id' => '\d+'], defaults: ['id' => 0])]
-    #[Template]
+    #[Template('@DMKClubSponsor/Sponsor/update.html.twig')]
     #[Acl(id: 'dmkclub_sponsor_update', type: 'entity', permission: 'EDIT', class: \DMKClub\Bundle\SponsorBundle\Entity\Sponsor::class)]
     public function updateAction(Sponsor $entity)
     {
@@ -81,7 +81,7 @@ class SponsorController extends AbstractController
     }
 
     #[Route('/view/{id}', name: 'dmkclub_sponsor_view', requirements: ['id' => '\d+'])]
-    #[Template]
+    #[Template('@DMKClubSponsor/Sponsor/view.html.twig')]
     #[Acl(id: 'dmkclub_sponsor_view', type: 'entity', permission: 'VIEW', class: \DMKClub\Bundle\SponsorBundle\Entity\Sponsor::class)]
     public function viewAction(Sponsor $entity)
     {
@@ -109,7 +109,7 @@ class SponsorController extends AbstractController
     #[Route('/widget/sponsor-info/account/{accountId}/channel/{channelId}', name: 'dmkclub_sponsor_widget_account_sponsor_info', requirements: ['accountId' => '\d+', 'channelId' => '\d+'])]
     #[ParamConverter('account', class: \Oro\Bundle\AccountBundle\Entity\Account::class, options: ['id' => 'accountId'])]
     #[ParamConverter('channel', class: \Oro\Bundle\ChannelBundle\Entity\Channel::class, options: ['id' => 'channelId'])]
-    #[Template]
+    #[Template('@DMKClubSponsor/Sponsor/accountSponsorInfo.html.twig')]
     #[AclAncestor('orocrm_sales_b2bcustomer_view')]
     public function accountSponsorInfoAction(Account $account, Channel $channel)
     {

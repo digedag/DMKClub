@@ -63,7 +63,7 @@ datagrids:
                     data_name: cat.name
                     options:
                         field_options:
-                            class: DMKClubSponsorBundle:Category
+                            class: 'DMKClub\Bundle\SponsorBundle\Entity\Category'
                             choice_label: name
                             multiple: true
                             translatable_options: false
