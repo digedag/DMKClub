@@ -68,6 +68,29 @@ class MemberRepository extends EntityRepository
         return $resultData;
     }
 
+    /**
+     * Liefert alle Mitglieder mit Geburtsdatum für das Geburtstags-Widget.
+     *
+     * Beendete Mitgliedschaften werden nicht berücksichtigt.
+     *
+     * @return array
+     */
+    public function getMembersWithBirthday($memberType)
+    {
+        $qb = $this->createQueryBuilder('m');
+        $qb->select('m.id, c.firstName, c.lastName, c.birthday')
+            ->join('m.contact', 'c')
+            ->where('m.endDate IS NULL')
+            ->andWhere('c.birthday IS NOT NULL');
+
+        if ($memberType == self::MEMBER_TYPE_ACTIVE || $memberType == self::MEMBER_TYPE_PASSIVE) {
+            $qb->andWhere('m.isActive = :isActive');
+            $qb->setParameter('isActive', $memberType == self::MEMBER_TYPE_ACTIVE);
+        }
+
+        return $qb->getQuery()->getArrayResult();
+    }
+
     protected function getMemberTypeClause($memberType, $alias)
     {
         switch ($memberType) {

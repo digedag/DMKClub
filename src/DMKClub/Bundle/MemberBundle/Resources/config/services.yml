@@ -30,6 +30,8 @@ services:
         arguments:
             - "@doctrine.orm.entity_manager"
 
+    DMKClub\Bundle\MemberBundle\Dashboard\UpcomingBirthdayCalculator: ~
+
     DMKClub\Bundle\MemberBundle\Entity\Manager\MemberFeeManager:
         arguments:
             - "@doctrine.orm.entity_manager"

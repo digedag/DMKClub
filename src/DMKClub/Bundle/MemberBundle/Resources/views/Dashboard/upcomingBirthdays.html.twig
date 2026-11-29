@@ -1,0 +1,44 @@
+{% extends '@OroDashboard/Dashboard/widget.html.twig' %}
+
+{% set actions = [{
+    'url': path('dmkclub_member_index'),
+    'type': 'link',
+    'label': 'dmkclub.member.dashboard.upcoming_birthdays.view_all'|trans
+}] %}
+
+{% block content %}
+    {% if birthdays is not empty %}
+        <div class="dashboard-birthday-list" style="max-height: 320px; overflow-y: auto;">
+            <table class="table table-condensed table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ 'dmkclub.member.dashboard.upcoming_birthdays.date'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.upcoming_birthdays.name'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.upcoming_birthdays.age'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for birthday in birthdays %}
+                    <tr>
+                        <td>{{ birthday.nextBirthday|oro_format_date }}</td>
+                        <td>
+                            {% if birthday.id is not null %}
+                                <a href="{{ path('dmkclub_member_view', {'id': birthday.id}) }}">{{ birthday.name }}</a>
+                            {% else %}
+                                {{ birthday.name }}
+                            {% endif %}
+                        </td>
+                        <td>{{ birthday.age }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="container-fluid">
+            <div class="no-data">
+                {{ 'dmkclub.member.dashboard.upcoming_birthdays.no_data'|trans }}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

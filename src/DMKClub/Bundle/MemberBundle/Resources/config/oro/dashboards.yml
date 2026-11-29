@@ -65,6 +65,32 @@ dashboards:
                             passive: dmkclub.member.dashboard.members_in_active_chart.passive
                     show_on_widget: true
 
+        upcoming_member_birthdays:
+            label:       dmkclub.member.dashboard.upcoming_birthdays.title
+            route:       dmkclub_member_dashboard_upcoming_birthdays
+            acl:         dmkclub_member_view
+            description: dmkclub.member.dashboard.upcoming_birthdays.description
+            icon_class:  fa-birthday-cake
+            configuration:
+                memberType:
+                    type: choice
+                    options:
+                        label: dmkclub.member.dashboard.memberType.label
+                        choices:
+                            all: dmkclub.member.dashboard.memberType.all
+                            active: dmkclub.member.dashboard.members_in_active_chart.active
+                            passive: dmkclub.member.dashboard.members_in_active_chart.passive
+                    show_on_widget: true
+                days:
+                    type: choice
+                    options:
+                        label: dmkclub.member.dashboard.upcoming_birthdays.days.label
+                        choices:
+                            dmkclub.member.dashboard.upcoming_birthdays.days.7: 7
+                            dmkclub.member.dashboard.upcoming_birthdays.days.14: 14
+                            dmkclub.member.dashboard.upcoming_birthdays.days.30: 30
+                            dmkclub.member.dashboard.upcoming_birthdays.days.60: 60
+                    show_on_widget: true
 
 # Neue Mitglieder pro Jahr
 #SELECT count(id), YEAR(start_date) FROM `dmkclub_member` 

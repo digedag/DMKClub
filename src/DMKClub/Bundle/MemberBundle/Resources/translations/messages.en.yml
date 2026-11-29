@@ -62,6 +62,19 @@ dmkclub:
         dashboard.members_new_by_year_chart.description: 
         dashboard.members_age_chart.title: Members age groups
         dashboard.members_age_chart.description: 
+
+        dashboard.upcoming_birthdays.title: Upcoming birthdays
+        dashboard.upcoming_birthdays.description: Shows the birthdays of members in the next days
+        dashboard.upcoming_birthdays.days.label: Period
+        dashboard.upcoming_birthdays.days.7: 7 days
+        dashboard.upcoming_birthdays.days.14: 14 days
+        dashboard.upcoming_birthdays.days.30: 30 days
+        dashboard.upcoming_birthdays.days.60: 60 days
+        dashboard.upcoming_birthdays.date: Date
+        dashboard.upcoming_birthdays.name: Name
+        dashboard.upcoming_birthdays.age: Age
+        dashboard.upcoming_birthdays.no_data: There are no birthdays in the selected period.
+        dashboard.upcoming_birthdays.view_all: All members
         
         memberproposal:
             entity_label:        Membership Proposal

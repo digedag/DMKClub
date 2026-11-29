@@ -8,6 +8,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 
+use DMKClub\Bundle\MemberBundle\Dashboard\UpcomingBirthdayCalculator;
 use DMKClub\Bundle\MemberBundle\Entity\Member;
 use DMKClub\Bundle\MemberBundle\Entity\Repository\MemberRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -26,7 +27,8 @@ class DashboardController extends AbstractController
             'doctrine' => ManagerRegistry::class,
             WidgetConfigs::class,
             TranslatorInterface::class,
-            ChartViewBuilder::class
+            ChartViewBuilder::class,
+            UpcomingBirthdayCalculator::class
         ]);
     }
 
@@ -176,6 +178,28 @@ class DashboardController extends AbstractController
             ]
         ])
             ->getView();
+
+        return $widgetAttr;
+    }
+
+    #[Route('/dmkclub_member_dashboard_upcoming_birthdays/{widget}', name: 'dmkclub_member_dashboard_upcoming_birthdays', requirements: ['widget' => '[\w-]+'])]
+    #[Template('@DMKClubMember/Dashboard/upcomingBirthdays.html.twig')]
+    public function upcomingBirthdaysAction(Request $request, $widget)
+    {
+        /** @var WidgetConfigs $widgetConfigs */
+        $widgetConfigs = $this->container->get(WidgetConfigs::class);
+        $widgetId = $request->query->get('_widgetId');
+        $options = $widgetConfigs->getWidgetOptions(null !== $widgetId ? (int) $widgetId : null);
+
+        $days = max(1, min(366, (int) ($options->get('days') ?: 30)));
+        $memberType = (string) ($options->get('memberType') ?: MemberRepository::MEMBER_TYPE_ALL);
+
+        $people = $this->getMemberRepository()->getMembersWithBirthday($memberType);
+        $birthdays = $this->container->get(UpcomingBirthdayCalculator::class)
+            ->getUpcomingBirthdays($people, new \DateTimeImmutable('today'), $days);
+
+        $widgetAttr = $widgetConfigs->getWidgetAttributesForTwig($widget);
+        $widgetAttr['birthdays'] = $birthdays;
 
         return $widgetAttr;
     }
