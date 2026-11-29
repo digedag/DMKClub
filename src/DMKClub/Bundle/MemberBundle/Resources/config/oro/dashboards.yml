@@ -10,7 +10,7 @@ dashboards:
             description: dmkclub.member.dashboard.members_age_chart.description
             configuration:
                 memberType:
-                    type: choice
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
                         label: dmkclub.member.dashboard.memberType.label
                         choices:
@@ -40,7 +40,7 @@ dashboards:
             description: dmkclub.member.dashboard.members_gender_chart.description
             configuration:
                 memberType:
-                    type: choice
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
                         label: dmkclub.member.dashboard.memberType.label
                         choices:
@@ -56,7 +56,7 @@ dashboards:
             description: dmkclub.member.dashboard.members_new_by_year_chart.description
             configuration:
                 memberType:
-                    type: choice
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
                         label: dmkclub.member.dashboard.memberType.label
                         choices:
@@ -73,7 +73,7 @@ dashboards:
             icon_class:  fa-birthday-cake
             configuration:
                 memberType:
-                    type: choice
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
                         label: dmkclub.member.dashboard.memberType.label
                         choices:
@@ -82,7 +82,7 @@ dashboards:
                             passive: dmkclub.member.dashboard.members_in_active_chart.passive
                     show_on_widget: true
                 days:
-                    type: choice
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
                         label: dmkclub.member.dashboard.upcoming_birthdays.days.label
                         choices:
