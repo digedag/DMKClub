@@ -62,4 +62,30 @@ class MemberFeeRepository extends EntityRepository
 
         return $this;
     }
+
+    /**
+     * Liefert alle Beitragsposten mit offenem Restbetrag für das Dashboard.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getOpenFeesForDashboard(): array
+    {
+        return $this->createQueryBuilder('f')
+            ->select(
+                'f.id',
+                'IDENTITY(f.member) AS memberId',
+                'm.name AS memberName',
+                'c.firstName',
+                'c.lastName',
+                'f.priceTotal',
+                'f.payedTotal',
+                'f.dueDate',
+                'f.billDate'
+            )
+            ->join('f.member', 'm')
+            ->leftJoin('m.contact', 'c')
+            ->where('COALESCE(f.priceTotal, 0) > COALESCE(f.payedTotal, 0)')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

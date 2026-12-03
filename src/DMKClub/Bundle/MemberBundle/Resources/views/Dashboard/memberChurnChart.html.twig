@@ -1,0 +1,47 @@
+{% extends '@OroDashboard/Dashboard/widget.html.twig' %}
+
+{% set actions = [{
+    'url': path('dmkclub_member_index'),
+    'type': 'link',
+    'label': 'dmkclub.member.dashboard.members_churn_chart.view_all'|trans
+}] %}
+
+{% block content %}
+    {{ chartView.render()|raw }}
+
+    {% if churnRates is not empty %}
+        <div style="max-height: 220px; overflow-y: auto; padding: 0 15px 10px;">
+            <table class="table table-condensed table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ 'dmkclub.member.dashboard.members_churn_chart.year'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.members_churn_chart.exits'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.members_churn_chart.stock'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.members_churn_chart.rate'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in churnRates %}
+                    <tr>
+                        <td>
+                            {{ row.year }}
+                            {% if row.provisional %}
+                                <span class="label label-info">{{ 'dmkclub.member.dashboard.members_churn_chart.provisional'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ row.exits }}</td>
+                        <td>{{ row.stock }}</td>
+                        <td>
+                            {% if row.rate is null %}
+                                &ndash;
+                            {% else %}
+                                {{ row.rate|number_format(1, ',', '.') }} %
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

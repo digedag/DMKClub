@@ -1,0 +1,30 @@
+{% extends '@OroDashboard/Dashboard/widget.html.twig' %}
+
+{% block content %}
+    <div class="dashboard-kpi-row" style="display: flex; gap: 24px; padding: 10px 15px 0;">
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.members_stock_chart.current_total'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ currentTotal }}</strong></div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.members_stock_chart.growth_absolute'|trans }}</div>
+            <div class="dashboard-kpi-value">
+                <strong>{% if growth.absolute > 0 %}+{% endif %}{{ growth.absolute }}</strong>
+            </div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.members_stock_chart.growth_percent'|trans }}</div>
+            <div class="dashboard-kpi-value">
+                <strong>
+                    {% if growth.percent is null %}
+                        &ndash;
+                    {% else %}
+                        {% if growth.percent > 0 %}+{% endif %}{{ growth.percent|number_format(1, ',', '.') }} %
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    {{ chartView.render()|raw }}
+{% endblock %}

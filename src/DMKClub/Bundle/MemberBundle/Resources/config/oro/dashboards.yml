@@ -55,14 +55,14 @@ dashboards:
             acl:         dmkclub_member_view
             description: dmkclub.member.dashboard.members_new_by_year_chart.description
             configuration:
-                memberType:
+                years:
                     type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
                     options:
-                        label: dmkclub.member.dashboard.memberType.label
+                        label: dmkclub.member.dashboard.years.label
                         choices:
-                            all: dmkclub.member.dashboard.memberType.all
-                            active: dmkclub.member.dashboard.members_in_active_chart.active
-                            passive: dmkclub.member.dashboard.members_in_active_chart.passive
+                            dmkclub.member.dashboard.years.3: 3
+                            dmkclub.member.dashboard.years.5: 5
+                            dmkclub.member.dashboard.years.10: 10
                     show_on_widget: true
 
         upcoming_member_birthdays:
@@ -91,6 +91,49 @@ dashboards:
                             dmkclub.member.dashboard.upcoming_birthdays.days.30: 30
                             dmkclub.member.dashboard.upcoming_birthdays.days.60: 60
                     show_on_widget: true
+
+        members_stock_chart:
+            label:       dmkclub.member.dashboard.members_stock_chart.title
+            route:       dmkclub_member_dashboard_members_stock_chart
+            acl:         dmkclub_member_view
+            description: dmkclub.member.dashboard.members_stock_chart.description
+            icon_class:  fa-line-chart
+            configuration:
+                years:
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
+                    options:
+                        label: dmkclub.member.dashboard.years.label
+                        choices:
+                            dmkclub.member.dashboard.years.1: 1
+                            dmkclub.member.dashboard.years.3: 3
+                            dmkclub.member.dashboard.years.5: 5
+                            dmkclub.member.dashboard.years.10: 10
+                    show_on_widget: true
+
+        members_churn_chart:
+            label:       dmkclub.member.dashboard.members_churn_chart.title
+            route:       dmkclub_member_dashboard_members_churn_chart
+            acl:         dmkclub_member_view
+            description: dmkclub.member.dashboard.members_churn_chart.description
+            icon_class:  fa-user-minus
+            configuration:
+                years:
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
+                    options:
+                        label: dmkclub.member.dashboard.years.label
+                        choices:
+                            dmkclub.member.dashboard.years.1: 1
+                            dmkclub.member.dashboard.years.3: 3
+                            dmkclub.member.dashboard.years.5: 5
+                            dmkclub.member.dashboard.years.10: 10
+                    show_on_widget: true
+
+        outstanding_fees:
+            label:       dmkclub.member.dashboard.outstanding_fees.title
+            route:       dmkclub_member_dashboard_open_fees
+            acl:         dmkclub_memberfee_view
+            description: dmkclub.member.dashboard.outstanding_fees.description
+            icon_class:  fa-money
 
 # Neue Mitglieder pro Jahr
 #SELECT count(id), YEAR(start_date) FROM `dmkclub_member` 

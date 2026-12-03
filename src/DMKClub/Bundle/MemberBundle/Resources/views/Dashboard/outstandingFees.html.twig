@@ -1,0 +1,78 @@
+{% extends '@OroDashboard/Dashboard/widget.html.twig' %}
+{% import '@DMKClubBasics/macros.html.twig' as CUI %}
+
+{% set actions = [{
+    'url': path('dmkclub_memberfee_index'),
+    'type': 'link',
+    'label': 'dmkclub.member.dashboard.outstanding_fees.view_all'|trans
+}] %}
+
+{% block content %}
+    <div class="dashboard-kpi-row" style="display: flex; gap: 24px; padding: 10px 15px 0;">
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.outstanding_fees.open_total'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ CUI.cent2Euro(summary.totalOpen) }}</strong></div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.outstanding_fees.open_count'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ summary.count }}</strong></div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.outstanding_fees.members'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ summary.members }}</strong></div>
+        </div>
+    </div>
+
+    {% if summary.totalOpen > 0 %}
+        {{ chartView.render()|raw }}
+
+        {% if oldestFees is not empty %}
+            <div style="max-height: 260px; overflow-y: auto; padding: 0 15px 10px;">
+                <table class="table table-condensed table-striped">
+                    <thead>
+                        <tr>
+                            <th>{{ 'dmkclub.member.dashboard.outstanding_fees.member'|trans }}</th>
+                            <th>{{ 'dmkclub.member.dashboard.outstanding_fees.amount'|trans }}</th>
+                            <th>{{ 'dmkclub.member.dashboard.outstanding_fees.due_date'|trans }}</th>
+                            <th>{{ 'dmkclub.member.dashboard.outstanding_fees.days_overdue'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for fee in oldestFees %}
+                        <tr>
+                            <td>
+                                {% if fee.memberId > 0 %}
+                                    <a href="{{ path('dmkclub_member_view', {'id': fee.memberId}) }}">{{ fee.memberName }}</a>
+                                {% else %}
+                                    {{ fee.memberName }}
+                                {% endif %}
+                            </td>
+                            <td>{{ CUI.cent2Euro(fee.open) }}</td>
+                            <td>
+                                {% if fee.dueDate is null %}
+                                    &ndash;
+                                {% else %}
+                                    {{ fee.dueDate|oro_format_date }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if fee.daysOverdue is null %}
+                                    &ndash;
+                                {% else %}
+                                    {{ fee.daysOverdue }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="container-fluid">
+            <div class="no-data">
+                {{ 'dmkclub.member.dashboard.outstanding_fees.no_data'|trans }}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

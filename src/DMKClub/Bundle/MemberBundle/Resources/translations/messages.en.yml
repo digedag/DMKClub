@@ -59,7 +59,13 @@ dmkclub:
         dashboard.members_gender_chart.female: Female
         dashboard.members_gender_chart.male: Male
         dashboard.members_new_by_year_chart.title: New members by year
-        dashboard.members_new_by_year_chart.description: 
+        dashboard.members_new_by_year_chart.description: New members per year and share of the member stock
+        dashboard.members_new_by_year_chart.year: Year
+        dashboard.members_new_by_year_chart.new_members: New members
+        dashboard.members_new_by_year_chart.stock: Stock on Jan 1
+        dashboard.members_new_by_year_chart.rate: Growth rate
+        dashboard.members_new_by_year_chart.provisional: provisional
+        dashboard.members_new_by_year_chart.view_all: All members
         dashboard.members_age_chart.title: Members age groups
         dashboard.members_age_chart.description: 
 
@@ -75,7 +81,51 @@ dmkclub:
         dashboard.upcoming_birthdays.age: Age
         dashboard.upcoming_birthdays.no_data: There are no birthdays in the selected period.
         dashboard.upcoming_birthdays.view_all: All members
-        
+
+        dashboard.years.label: Period
+        dashboard.years.1: 1 year
+        dashboard.years.3: 3 years
+        dashboard.years.5: 5 years
+        dashboard.years.10: 10 years
+
+        dashboard.members_stock_chart.title: Member stock
+        dashboard.members_stock_chart.description: Development of the member stock per month
+        dashboard.members_stock_chart.series: Member stock
+        dashboard.members_stock_chart.axis_month: Month
+        dashboard.members_stock_chart.axis_members: Members
+        dashboard.members_stock_chart.current_total: Members today
+        dashboard.members_stock_chart.growth_absolute: Change over 12 months
+        dashboard.members_stock_chart.growth_percent: Change in percent
+        dashboard.members_stock_chart.no_data: No member data available yet.
+
+        dashboard.members_churn_chart.title: Exits and churn rate
+        dashboard.members_churn_chart.description: Exits per year and share of the member stock
+        dashboard.members_churn_chart.year: Year
+        dashboard.members_churn_chart.exits: Exits
+        dashboard.members_churn_chart.stock: Stock on Jan 1
+        dashboard.members_churn_chart.rate: Rate
+        dashboard.members_churn_chart.provisional: provisional
+        dashboard.members_churn_chart.view_all: All members
+        dashboard.members_churn_chart.no_data: No exits in the selected period.
+
+        dashboard.outstanding_fees.title: Outstanding fees
+        dashboard.outstanding_fees.description: Open membership fee receivables by due date
+        dashboard.outstanding_fees.open_total: Total open
+        dashboard.outstanding_fees.open_count: Open items
+        dashboard.outstanding_fees.members: Affected members
+        dashboard.outstanding_fees.member: Member
+        dashboard.outstanding_fees.amount: Amount
+        dashboard.outstanding_fees.due_date: Due on
+        dashboard.outstanding_fees.days_overdue: Days overdue
+        dashboard.outstanding_fees.no_data: No outstanding fees.
+        dashboard.outstanding_fees.view_all: All fees
+        dashboard.outstanding_fees.bucket.not_due: Not yet due
+        dashboard.outstanding_fees.bucket.days_1_30: 1–30 days
+        dashboard.outstanding_fees.bucket.days_31_60: 31–60 days
+        dashboard.outstanding_fees.bucket.days_61_90: 61–90 days
+        dashboard.outstanding_fees.bucket.over_90: Over 90 days
+        dashboard.outstanding_fees.bucket.no_due_date: No due date
+
         memberproposal:
             entity_label:        Membership Proposal
             entity_plural_label: Membership Proposal

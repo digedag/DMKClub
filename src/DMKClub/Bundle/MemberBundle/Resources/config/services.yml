@@ -32,6 +32,31 @@ services:
 
     DMKClub\Bundle\MemberBundle\Dashboard\UpcomingBirthdayCalculator: ~
 
+    DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberStockCalculator: ~
+    DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberChurnCalculator: ~
+    DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberGrowthCalculator: ~
+    DMKClub\Bundle\MemberBundle\Dashboard\Calculator\OutstandingFeeCalculator: ~
+
+    DMKClub\Bundle\MemberBundle\Dashboard\MemberStockProvider:
+        arguments:
+            - '@doctrine'
+            - '@DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberStockCalculator'
+
+    DMKClub\Bundle\MemberBundle\Dashboard\MemberChurnProvider:
+        arguments:
+            - '@doctrine'
+            - '@DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberChurnCalculator'
+
+    DMKClub\Bundle\MemberBundle\Dashboard\MemberGrowthProvider:
+        arguments:
+            - '@doctrine'
+            - '@DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberGrowthCalculator'
+
+    DMKClub\Bundle\MemberBundle\Dashboard\OutstandingFeeProvider:
+        arguments:
+            - '@doctrine'
+            - '@DMKClub\Bundle\MemberBundle\Dashboard\Calculator\OutstandingFeeCalculator'
+
     DMKClub\Bundle\MemberBundle\Entity\Manager\MemberFeeManager:
         arguments:
             - "@doctrine.orm.entity_manager"

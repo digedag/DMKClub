@@ -55,7 +55,13 @@ dmkclub:
         dashboard.members_gender_chart.female: Weiblich
         dashboard.members_gender_chart.male: Männlich
         dashboard.members_new_by_year_chart.title: Neue Mitglieder pro Jahr
-        dashboard.members_new_by_year_chart.description: Anzahl der neuen Mitglieder im Jahresvergleich
+        dashboard.members_new_by_year_chart.description: Neue Mitglieder pro Jahr und Anteil am Bestand
+        dashboard.members_new_by_year_chart.year: Jahr
+        dashboard.members_new_by_year_chart.new_members: Neue Mitglieder
+        dashboard.members_new_by_year_chart.stock: Bestand am 1.1.
+        dashboard.members_new_by_year_chart.rate: Zuwachsquote
+        dashboard.members_new_by_year_chart.provisional: vorläufig
+        dashboard.members_new_by_year_chart.view_all: Alle Mitglieder
         dashboard.members_age_chart.title: Altersstruktur Mitglieder
         dashboard.members_age_chart.description: Verteilung der Mitglieder in Altersgruppen
 
@@ -71,6 +77,50 @@ dmkclub:
         dashboard.upcoming_birthdays.age: Alter
         dashboard.upcoming_birthdays.no_data: Keine Geburtstage im gewählten Zeitraum.
         dashboard.upcoming_birthdays.view_all: Alle Mitglieder
+
+        dashboard.years.label: Zeitraum
+        dashboard.years.1: 1 Jahr
+        dashboard.years.3: 3 Jahre
+        dashboard.years.5: 5 Jahre
+        dashboard.years.10: 10 Jahre
+
+        dashboard.members_stock_chart.title: Mitgliederbestand
+        dashboard.members_stock_chart.description: Entwicklung des Mitgliederbestands pro Monat
+        dashboard.members_stock_chart.series: Mitgliederbestand
+        dashboard.members_stock_chart.axis_month: Monat
+        dashboard.members_stock_chart.axis_members: Mitglieder
+        dashboard.members_stock_chart.current_total: Mitglieder heute
+        dashboard.members_stock_chart.growth_absolute: Veränderung 12 Monate
+        dashboard.members_stock_chart.growth_percent: Veränderung in Prozent
+        dashboard.members_stock_chart.no_data: Noch keine Mitgliedsdaten vorhanden.
+
+        dashboard.members_churn_chart.title: Austritte und Kündigungsquote
+        dashboard.members_churn_chart.description: Austritte pro Jahr und Anteil am Bestand
+        dashboard.members_churn_chart.year: Jahr
+        dashboard.members_churn_chart.exits: Austritte
+        dashboard.members_churn_chart.stock: Bestand am 1.1.
+        dashboard.members_churn_chart.rate: Quote
+        dashboard.members_churn_chart.provisional: vorläufig
+        dashboard.members_churn_chart.view_all: Alle Mitglieder
+        dashboard.members_churn_chart.no_data: Keine Austritte im gewählten Zeitraum.
+
+        dashboard.outstanding_fees.title: Offene Forderungen
+        dashboard.outstanding_fees.description: Offene Beitragsforderungen nach Fälligkeit
+        dashboard.outstanding_fees.open_total: Offen gesamt
+        dashboard.outstanding_fees.open_count: Offene Posten
+        dashboard.outstanding_fees.members: Betroffene Mitglieder
+        dashboard.outstanding_fees.member: Mitglied
+        dashboard.outstanding_fees.amount: Betrag
+        dashboard.outstanding_fees.due_date: Fällig am
+        dashboard.outstanding_fees.days_overdue: Tage überfällig
+        dashboard.outstanding_fees.no_data: Keine offenen Forderungen.
+        dashboard.outstanding_fees.view_all: Alle Beiträge
+        dashboard.outstanding_fees.bucket.not_due: Noch nicht fällig
+        dashboard.outstanding_fees.bucket.days_1_30: 1–30 Tage
+        dashboard.outstanding_fees.bucket.days_31_60: 31–60 Tage
+        dashboard.outstanding_fees.bucket.days_61_90: 61–90 Tage
+        dashboard.outstanding_fees.bucket.over_90: über 90 Tage
+        dashboard.outstanding_fees.bucket.no_due_date: Ohne Fälligkeit
 
         memberproposal:
             entity_label:        Mitgliedsantrag

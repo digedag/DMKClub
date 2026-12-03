@@ -181,4 +181,17 @@ class MemberRepository extends EntityRepository
         }
         return $resultData;
     }
+
+    /**
+     * Liefert die für die Dashboard-Auswertungen benötigten Mitgliedszeiträume.
+     *
+     * @return array<int, array{startDate: ?\DateTimeInterface, endDate: ?\DateTimeInterface}>
+     */
+    public function getMemberPeriodsForDashboard(): array
+    {
+        return $this->createQueryBuilder('m')
+            ->select('m.startDate', 'm.endDate')
+            ->getQuery()
+            ->getArrayResult();
+    }
 }
