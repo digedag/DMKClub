@@ -54,14 +54,22 @@ dmkclub:
         dashboard.members_gender_chart.unknown: Unbekannt
         dashboard.members_gender_chart.female: Weiblich
         dashboard.members_gender_chart.male: Männlich
-        dashboard.members_new_by_year_chart.title: Neue Mitglieder pro Jahr
-        dashboard.members_new_by_year_chart.description: Neue Mitglieder pro Jahr und Anteil am Bestand
-        dashboard.members_new_by_year_chart.year: Jahr
-        dashboard.members_new_by_year_chart.new_members: Neue Mitglieder
-        dashboard.members_new_by_year_chart.stock: Bestand am 1.1.
-        dashboard.members_new_by_year_chart.rate: Zuwachsquote
-        dashboard.members_new_by_year_chart.provisional: vorläufig
-        dashboard.members_new_by_year_chart.view_all: Alle Mitglieder
+        dashboard.member_development.title: Mitgliederentwicklung
+        dashboard.member_development.description: Eintritte, Austritte und Saldo im Jahresvergleich
+        dashboard.member_development.year: Jahr
+        dashboard.member_development.entries: Eintritte
+        dashboard.member_development.exits: Austritte
+        dashboard.member_development.net: Saldo
+        dashboard.member_development.stock: Bestand 1.1.
+        dashboard.member_development.provisional: vorläufig
+        dashboard.member_development.view_all: Alle Mitglieder
+        dashboard.member_development.entries_current: Eintritte %year%
+        dashboard.member_development.exits_current: Austritte %year%
+        dashboard.member_development.net_current: Saldo %year%
+        dashboard.member_development.series.entries: Eintritte
+        dashboard.member_development.series.exits: Austritte
+        dashboard.member_development.axis.year: Jahr
+        dashboard.member_development.axis.members: Mitglieder
         dashboard.members_age_chart.title: Altersstruktur Mitglieder
         dashboard.members_age_chart.description: Verteilung der Mitglieder in Altersgruppen
 
@@ -94,16 +102,6 @@ dmkclub:
         dashboard.members_stock_chart.growth_percent: Veränderung in Prozent
         dashboard.members_stock_chart.no_data: Noch keine Mitgliedsdaten vorhanden.
 
-        dashboard.members_churn_chart.title: Austritte und Kündigungsquote
-        dashboard.members_churn_chart.description: Austritte pro Jahr und Anteil am Bestand
-        dashboard.members_churn_chart.year: Jahr
-        dashboard.members_churn_chart.exits: Austritte
-        dashboard.members_churn_chart.stock: Bestand am 1.1.
-        dashboard.members_churn_chart.rate: Quote
-        dashboard.members_churn_chart.provisional: vorläufig
-        dashboard.members_churn_chart.view_all: Alle Mitglieder
-        dashboard.members_churn_chart.no_data: Keine Austritte im gewählten Zeitraum.
-
         dashboard.outstanding_fees.title: Offene Forderungen
         dashboard.outstanding_fees.description: Offene Beitragsforderungen nach Fälligkeit
         dashboard.outstanding_fees.open_total: Offen gesamt
@@ -121,6 +119,39 @@ dmkclub:
         dashboard.outstanding_fees.bucket.days_61_90: 61–90 Tage
         dashboard.outstanding_fees.bucket.over_90: über 90 Tage
         dashboard.outstanding_fees.bucket.no_due_date: Ohne Fälligkeit
+
+        dashboard.fee_discounts.title: Ermäßigungen
+        dashboard.fee_discounts.description: Laufende und bald auslaufende Ermäßigungen
+        dashboard.fee_discounts.active_members: Mitglieder mit Ermäßigung
+        dashboard.fee_discounts.unlimited: Mitglieder mit unbegrenzter Ermäßigung
+        dashboard.fee_discounts.expiring: Laufen in den nächsten Tagen aus
+        dashboard.fee_discounts.days.label: Zeitraum
+        dashboard.fee_discounts.days.30: 30 Tage
+        dashboard.fee_discounts.days.60: 60 Tage
+        dashboard.fee_discounts.days.90: 90 Tage
+        dashboard.fee_discounts.member: Mitglied
+        dashboard.fee_discounts.valid_until: Gültig bis
+        dashboard.fee_discounts.reason: Grund
+        dashboard.fee_discounts.without_reason: ohne Grund
+        dashboard.fee_discounts.no_data: Keine Ermäßigungen laufen in den nächsten %days% Tagen aus.
+        dashboard.fee_discounts.hint: Die Höhe der Ermäßigung ergibt sich aus dem Abrechnungslauf (Option "Beitrag ermäßigt").
+        dashboard.fee_discounts.view_all: Alle Mitglieder
+
+        dashboard.data_quality.title: Datenqualität
+        dashboard.data_quality.description: Fehlende Stammdaten aktiver Mitglieder
+        dashboard.data_quality.check: Prüfung
+        dashboard.data_quality.count: Anzahl
+        dashboard.data_quality.check.birthday: Geburtstag fehlt
+        dashboard.data_quality.check.email: Primäre E-Mail fehlt
+        dashboard.data_quality.check.address: Postadresse fehlt
+        dashboard.data_quality.check.privacy: Kein Datenschutz-Eintrag
+        dashboard.data_quality.check.bank_account: Keine Bankverbindung
+        dashboard.data_quality.member: Mitglied
+        dashboard.data_quality.member_code: Mitgliedsnummer
+        dashboard.data_quality.unknown_member: Unbekanntes Mitglied
+        dashboard.data_quality.no_data: Keine Mitglieder mit diesem Fehler.
+        dashboard.data_quality.list_hint: Es werden maximal 200 Einträge angezeigt.
+        dashboard.data_quality.back: Zurück zu den Mitgliedern
 
         memberproposal:
             entity_label:        Mitgliedsantrag

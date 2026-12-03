@@ -1,0 +1,54 @@
+{% extends '@OroUI/actions/index.html.twig' %}
+{% import '@OroUI/macros.html.twig' as UI %}
+
+{% set pageTitle = labelKey|trans %}
+
+{% block navButtons %}
+    {{ UI.button({
+        'path': path('dmkclub_member_index'),
+        'label': 'dmkclub.member.dashboard.data_quality.back'|trans
+    }) }}
+{% endblock %}
+
+{% block content_datagrid %}
+    <div class="container-fluid">
+        {% if members is not empty %}
+            <table class="table table-condensed table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ 'dmkclub.member.dashboard.data_quality.member'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.data_quality.member_code'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for member in members %}
+                    <tr>
+                        <td>
+                            <a href="{{ path('dmkclub_member_view', {'id': member.id}) }}">
+                                {% if member.name is empty %}
+                                    {{ 'dmkclub.member.dashboard.data_quality.unknown_member'|trans }}
+                                {% else %}
+                                    {{ member.name }}
+                                {% endif %}
+                            </a>
+                        </td>
+                        <td>
+                            {% if member.memberCode is empty %}
+                                &ndash;
+                            {% else %}
+                                {{ member.memberCode }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-data">
+                {{ 'dmkclub.member.dashboard.data_quality.no_data'|trans }}
+            </div>
+        {% endif %}
+
+        <p class="small">{{ 'dmkclub.member.dashboard.data_quality.list_hint'|trans }}</p>
+    </div>
+{% endblock %}

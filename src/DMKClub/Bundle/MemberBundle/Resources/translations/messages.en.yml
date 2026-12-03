@@ -58,14 +58,22 @@ dmkclub:
         dashboard.members_gender_chart.unknown: Unknown
         dashboard.members_gender_chart.female: Female
         dashboard.members_gender_chart.male: Male
-        dashboard.members_new_by_year_chart.title: New members by year
-        dashboard.members_new_by_year_chart.description: New members per year and share of the member stock
-        dashboard.members_new_by_year_chart.year: Year
-        dashboard.members_new_by_year_chart.new_members: New members
-        dashboard.members_new_by_year_chart.stock: Stock on Jan 1
-        dashboard.members_new_by_year_chart.rate: Growth rate
-        dashboard.members_new_by_year_chart.provisional: provisional
-        dashboard.members_new_by_year_chart.view_all: All members
+        dashboard.member_development.title: Member development
+        dashboard.member_development.description: Entries, exits and net growth by year
+        dashboard.member_development.year: Year
+        dashboard.member_development.entries: Entries
+        dashboard.member_development.exits: Exits
+        dashboard.member_development.net: Net
+        dashboard.member_development.stock: Stock on Jan 1
+        dashboard.member_development.provisional: provisional
+        dashboard.member_development.view_all: All members
+        dashboard.member_development.entries_current: Entries %year%
+        dashboard.member_development.exits_current: Exits %year%
+        dashboard.member_development.net_current: Net %year%
+        dashboard.member_development.series.entries: Entries
+        dashboard.member_development.series.exits: Exits
+        dashboard.member_development.axis.year: Year
+        dashboard.member_development.axis.members: Members
         dashboard.members_age_chart.title: Members age groups
         dashboard.members_age_chart.description: 
 
@@ -98,16 +106,6 @@ dmkclub:
         dashboard.members_stock_chart.growth_percent: Change in percent
         dashboard.members_stock_chart.no_data: No member data available yet.
 
-        dashboard.members_churn_chart.title: Exits and churn rate
-        dashboard.members_churn_chart.description: Exits per year and share of the member stock
-        dashboard.members_churn_chart.year: Year
-        dashboard.members_churn_chart.exits: Exits
-        dashboard.members_churn_chart.stock: Stock on Jan 1
-        dashboard.members_churn_chart.rate: Rate
-        dashboard.members_churn_chart.provisional: provisional
-        dashboard.members_churn_chart.view_all: All members
-        dashboard.members_churn_chart.no_data: No exits in the selected period.
-
         dashboard.outstanding_fees.title: Outstanding fees
         dashboard.outstanding_fees.description: Open membership fee receivables by due date
         dashboard.outstanding_fees.open_total: Total open
@@ -125,6 +123,39 @@ dmkclub:
         dashboard.outstanding_fees.bucket.days_61_90: 61–90 days
         dashboard.outstanding_fees.bucket.over_90: Over 90 days
         dashboard.outstanding_fees.bucket.no_due_date: No due date
+
+        dashboard.fee_discounts.title: Discounts
+        dashboard.fee_discounts.description: Active and expiring member fee discounts
+        dashboard.fee_discounts.active_members: Members with a discount
+        dashboard.fee_discounts.unlimited: Members with an unlimited discount
+        dashboard.fee_discounts.expiring: Expiring within the next days
+        dashboard.fee_discounts.days.label: Period
+        dashboard.fee_discounts.days.30: 30 days
+        dashboard.fee_discounts.days.60: 60 days
+        dashboard.fee_discounts.days.90: 90 days
+        dashboard.fee_discounts.member: Member
+        dashboard.fee_discounts.valid_until: Valid until
+        dashboard.fee_discounts.reason: Reason
+        dashboard.fee_discounts.without_reason: no reason
+        dashboard.fee_discounts.no_data: No discounts expire within the next %days% days.
+        dashboard.fee_discounts.hint: The discount amount is defined by the billing run (option "reduced fee").
+        dashboard.fee_discounts.view_all: All members
+
+        dashboard.data_quality.title: Data quality
+        dashboard.data_quality.description: Missing master data of active members
+        dashboard.data_quality.check: Check
+        dashboard.data_quality.count: Count
+        dashboard.data_quality.check.birthday: Birthday missing
+        dashboard.data_quality.check.email: Primary email missing
+        dashboard.data_quality.check.address: Postal address missing
+        dashboard.data_quality.check.privacy: No privacy record
+        dashboard.data_quality.check.bank_account: No bank account
+        dashboard.data_quality.member: Member
+        dashboard.data_quality.member_code: Member code
+        dashboard.data_quality.unknown_member: Unknown member
+        dashboard.data_quality.no_data: No members with this issue.
+        dashboard.data_quality.list_hint: A maximum of 200 entries is shown.
+        dashboard.data_quality.back: Back to members
 
         memberproposal:
             entity_label:        Membership Proposal

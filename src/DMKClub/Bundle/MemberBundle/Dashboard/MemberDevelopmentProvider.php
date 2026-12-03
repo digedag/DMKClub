@@ -3,38 +3,31 @@
 namespace DMKClub\Bundle\MemberBundle\Dashboard;
 
 use Doctrine\Persistence\ManagerRegistry;
-use DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberChurnCalculator;
+use DMKClub\Bundle\MemberBundle\Dashboard\Calculator\MemberDevelopmentCalculator;
 use DMKClub\Bundle\MemberBundle\Entity\Member;
 use DMKClub\Bundle\MemberBundle\Entity\Repository\MemberRepository;
 
 /**
- * Liefert die Daten für das Widget "Austritte und Kündigungsquote".
+ * Liefert die Daten für das Widget "Mitgliederentwicklung".
  */
-class MemberChurnProvider
+class MemberDevelopmentProvider
 {
     /** @var array<int, array{startDate: ?\DateTimeInterface, endDate: ?\DateTimeInterface}>|null */
     private ?array $members = null;
 
     public function __construct(
         private ManagerRegistry $registry,
-        private MemberChurnCalculator $calculator
+        private MemberDevelopmentCalculator $calculator
     ) {
     }
 
     /**
-     * @return array<int, array{label: string, value: int}>
+     * @return array<int, array{year: int, entries: int, exits: int, net: int, stock: int,
+     *     entriesRate: ?float, exitsRate: ?float, provisional: bool}>
      */
-    public function getExitsPerYear(int $fromYear, int $toYear): array
+    public function getYearStatistics(int $fromYear, int $toYear, \DateTimeImmutable $today): array
     {
-        return $this->calculator->getExitsPerYear($this->getMembers(), $fromYear, $toYear);
-    }
-
-    /**
-     * @return array<int, array{year: int, exits: int, stock: int, rate: ?float, provisional: bool}>
-     */
-    public function getChurnRates(int $fromYear, int $toYear, \DateTimeImmutable $today): array
-    {
-        return $this->calculator->getChurnRates($this->getMembers(), $fromYear, $toYear, $today);
+        return $this->calculator->getYearStatistics($this->getMembers(), $fromYear, $toYear, $today);
     }
 
     /**

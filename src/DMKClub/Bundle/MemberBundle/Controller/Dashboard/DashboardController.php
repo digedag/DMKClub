@@ -8,8 +8,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 
-use DMKClub\Bundle\MemberBundle\Dashboard\MemberChurnProvider;
-use DMKClub\Bundle\MemberBundle\Dashboard\MemberGrowthProvider;
+use DMKClub\Bundle\MemberBundle\Dashboard\MemberDevelopmentProvider;
+use DMKClub\Bundle\MemberBundle\Dashboard\FeeDiscountProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\MemberStockProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\OutstandingFeeProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\Calculator\OutstandingFeeCalculator;
@@ -36,9 +36,9 @@ class DashboardController extends AbstractController
             ChartViewBuilder::class,
             UpcomingBirthdayCalculator::class,
             MemberStockProvider::class,
-            MemberChurnProvider::class,
-            MemberGrowthProvider::class,
-            OutstandingFeeProvider::class
+            MemberDevelopmentProvider::class,
+            OutstandingFeeProvider::class,
+            FeeDiscountProvider::class
         ]);
     }
 
@@ -128,9 +128,9 @@ class DashboardController extends AbstractController
         return $widgetAttr;
     }
 
-    #[Route('/dmkclub_member_dashboard_members_new_by_year_chart/chart/{widget}', name: 'dmkclub_member_dashboard_members_new_by_year_chart', requirements: ['widget' => '[\w-]+'])]
-    #[Template('@DMKClubMember/Dashboard/membersNewByYearChart.html.twig')]
-    public function membersNewByYearAction(Request $request, $widget)
+    #[Route('/dmkclub_member_dashboard_member_development/chart/{widget}', name: 'dmkclub_member_dashboard_member_development', requirements: ['widget' => '[\w-]+'])]
+    #[Template('@DMKClubMember/Dashboard/memberDevelopment.html.twig')]
+    public function memberDevelopmentAction(Request $request, $widget)
     {
         $today = new \DateTimeImmutable('today');
         $years = $this->getIntOption($this->getWidgetOptions(), 'years', 5, 1, 20);
@@ -138,21 +138,47 @@ class DashboardController extends AbstractController
         $toYear = (int) $today->format('Y');
         $fromYear = $toYear - $years + 1;
 
-        /** @var MemberGrowthProvider $provider */
-        $provider = $this->container->get(MemberGrowthProvider::class);
+        /** @var MemberDevelopmentProvider $provider */
+        $provider = $this->container->get(MemberDevelopmentProvider::class);
+        $statistics = $provider->getYearStatistics($fromYear, $toYear, $today);
+
+        $translator = $this->container->get(TranslatorInterface::class);
+        $entries = [];
+        $exits = [];
+        foreach ($statistics as $row) {
+            $label = sprintf('%d-01-01', $row['year']);
+            $entries[] = ['label' => $label, 'value' => $row['entries']];
+            $exits[] = ['label' => $label, 'value' => $row['exits']];
+        }
+
+        $chartData = [
+            $translator->trans('dmkclub.member.dashboard.member_development.series.entries') => $entries,
+            $translator->trans('dmkclub.member.dashboard.member_development.series.exits') => $exits,
+        ];
 
         $widgetAttr = $this->container->get(WidgetConfigs::class)->getWidgetAttributesForTwig($widget);
         $widgetAttr['chartView'] = $this->getChartView(
-            $provider->getNewMembersPerYear($fromYear, $toYear),
-            'bar_chart',
+            $chartData,
+            'multiline_chart',
             [
-                'label' => ['type' => 'string'],
-                'value' => ['type' => 'integer'],
+                'label' => [
+                    'type' => 'year',
+                    'label' => 'dmkclub.member.dashboard.member_development.axis.year',
+                ],
+                'value' => [
+                    'type' => 'integer',
+                    'label' => 'dmkclub.member.dashboard.member_development.axis.members',
+                ],
+            ],
+            [
+                'xaxis' => [
+                    'mode' => 'time',
+                    'noTicks' => max(1, min(12, count($statistics))),
+                ],
             ]
         );
-        $widgetAttr['acquisitionRates'] = array_reverse(
-            $provider->getAcquisitionRates($fromYear, $toYear, $today)
-        );
+        $widgetAttr['statistics'] = array_reverse($statistics);
+        $widgetAttr['current'] = $statistics[count($statistics) - 1] ?? null;
 
         return $widgetAttr;
     }
@@ -254,35 +280,6 @@ class DashboardController extends AbstractController
         return $widgetAttr;
     }
 
-    #[Route('/dmkclub_member_dashboard_members_churn_chart/chart/{widget}', name: 'dmkclub_member_dashboard_members_churn_chart', requirements: ['widget' => '[\w-]+'])]
-    #[Template('@DMKClubMember/Dashboard/memberChurnChart.html.twig')]
-    public function membersChurnAction(Request $request, $widget)
-    {
-        $today = new \DateTimeImmutable('today');
-        $years = $this->getIntOption($this->getWidgetOptions(), 'years', 5, 1, 20);
-
-        $toYear = (int) $today->format('Y');
-        $fromYear = $toYear - $years + 1;
-
-        /** @var MemberChurnProvider $provider */
-        $provider = $this->container->get(MemberChurnProvider::class);
-
-        $widgetAttr = $this->container->get(WidgetConfigs::class)->getWidgetAttributesForTwig($widget);
-        $widgetAttr['chartView'] = $this->getChartView(
-            $provider->getExitsPerYear($fromYear, $toYear),
-            'bar_chart',
-            [
-                'label' => ['type' => 'string'],
-                'value' => ['type' => 'integer'],
-            ]
-        );
-        $widgetAttr['churnRates'] = array_reverse(
-            $provider->getChurnRates($fromYear, $toYear, $today)
-        );
-
-        return $widgetAttr;
-    }
-
     #[Route('/dmkclub_member_dashboard_open_fees/{widget}', name: 'dmkclub_member_dashboard_open_fees', requirements: ['widget' => '[\w-]+'])]
     #[Template('@DMKClubMember/Dashboard/outstandingFees.html.twig')]
     public function openFeesAction(Request $request, $widget)
@@ -317,6 +314,24 @@ class DashboardController extends AbstractController
         $widgetAttr['summary'] = $summary;
         $widgetAttr['buckets'] = $buckets;
         $widgetAttr['oldestFees'] = $provider->getOldestOpen($today, 10);
+
+        return $widgetAttr;
+    }
+
+    #[Route('/dmkclub_member_dashboard_fee_discounts/{widget}', name: 'dmkclub_member_dashboard_fee_discounts', requirements: ['widget' => '[\w-]+'])]
+    #[Template('@DMKClubMember/Dashboard/feeDiscounts.html.twig')]
+    public function feeDiscountsAction(Request $request, $widget)
+    {
+        $today = new \DateTimeImmutable('today');
+        $days = $this->getIntOption($this->getWidgetOptions(), 'days', 60, 1, 366);
+
+        /** @var FeeDiscountProvider $provider */
+        $provider = $this->container->get(FeeDiscountProvider::class);
+
+        $widgetAttr = $this->container->get(WidgetConfigs::class)->getWidgetAttributesForTwig($widget);
+        $widgetAttr['summary'] = $provider->getSummary($today, $days);
+        $widgetAttr['expiringDiscounts'] = $provider->getExpiringDiscounts($today, $days);
+        $widgetAttr['days'] = $days;
 
         return $widgetAttr;
     }

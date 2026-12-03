@@ -1,0 +1,75 @@
+{% extends '@OroDashboard/Dashboard/widget.html.twig' %}
+
+{% set actions = [{
+    'url': path('dmkclub_member_index'),
+    'type': 'link',
+    'label': 'dmkclub.member.dashboard.fee_discounts.view_all'|trans
+}] %}
+
+{% block content %}
+    <div class="dashboard-kpi-row" style="display: flex; gap: 24px; padding: 10px 15px 0;">
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.fee_discounts.active_members'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ summary.activeMembers }}</strong></div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.fee_discounts.unlimited'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ summary.unlimitedMembers }}</strong></div>
+        </div>
+        <div>
+            <div class="dashboard-kpi-label">{{ 'dmkclub.member.dashboard.fee_discounts.expiring'|trans }}</div>
+            <div class="dashboard-kpi-value"><strong>{{ summary.expiring }}</strong></div>
+        </div>
+    </div>
+
+    {% if expiringDiscounts is not empty %}
+        <div style="max-height: 260px; overflow-y: auto; padding: 0 15px 10px;">
+            <table class="table table-condensed table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ 'dmkclub.member.dashboard.fee_discounts.member'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.fee_discounts.valid_until'|trans }}</th>
+                        <th>{{ 'dmkclub.member.dashboard.fee_discounts.reason'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for discount in expiringDiscounts %}
+                    <tr>
+                        <td>
+                            {% if discount.memberId > 0 %}
+                                <a href="{{ path('dmkclub_member_view', {'id': discount.memberId}) }}">{{ discount.memberName }}</a>
+                            {% else %}
+                                {{ discount.memberName }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if discount.endDate is null %}
+                                &ndash;
+                            {% else %}
+                                {{ discount.endDate|oro_format_date }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if discount.reason is empty %}
+                                {{ 'dmkclub.member.dashboard.fee_discounts.without_reason'|trans }}
+                            {% else %}
+                                {{ discount.reason }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="container-fluid">
+            <div class="no-data">
+                {{ 'dmkclub.member.dashboard.fee_discounts.no_data'|trans({'%days%': days}) }}
+            </div>
+        </div>
+    {% endif %}
+
+    <div style="padding: 0 15px 10px; font-size: 11px; color: #777;">
+        {{ 'dmkclub.member.dashboard.fee_discounts.hint'|trans }}
+    </div>
+{% endblock %}
