@@ -11,6 +11,7 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use DMKClub\Bundle\MemberBundle\Dashboard\MemberDevelopmentProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\FeeDiscountProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\MemberStockProvider;
+use DMKClub\Bundle\MemberBundle\Dashboard\WriteOffProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\OutstandingFeeProvider;
 use DMKClub\Bundle\MemberBundle\Dashboard\Calculator\OutstandingFeeCalculator;
 use DMKClub\Bundle\MemberBundle\Dashboard\UpcomingBirthdayCalculator;
@@ -38,7 +39,8 @@ class DashboardController extends AbstractController
             MemberStockProvider::class,
             MemberDevelopmentProvider::class,
             OutstandingFeeProvider::class,
-            FeeDiscountProvider::class
+            FeeDiscountProvider::class,
+            WriteOffProvider::class
         ]);
     }
 
@@ -334,6 +336,41 @@ class DashboardController extends AbstractController
         $widgetAttr['days'] = $days;
 
         return $widgetAttr;
+    }
+
+    #[Route('/dmkclub_member_dashboard_write_offs/{widget}', name: 'dmkclub_member_dashboard_write_offs', requirements: ['widget' => '[\w-]+'])]
+    #[Template('@DMKClubMember/Dashboard/writeOffs.html.twig')]
+    public function writeOffsAction(Request $request, $widget)
+    {
+        $today = new \DateTimeImmutable('today');
+        $options = $this->getWidgetOptions();
+        $period = (string) ($options->get('period') ?: 'current_year');
+        [$from, $to] = $this->getPeriodRange($period, $today);
+
+        /** @var WriteOffProvider $provider */
+        $provider = $this->container->get(WriteOffProvider::class);
+
+        $widgetAttr = $this->container->get(WidgetConfigs::class)->getWidgetAttributesForTwig($widget);
+        $widgetAttr['summary'] = $provider->getSummary($from, $to);
+        $widgetAttr['writeOffs'] = $provider->getRecent($from, $to, 20);
+        $widgetAttr['period'] = $period;
+
+        return $widgetAttr;
+    }
+
+    /**
+     * @return array{0: ?\DateTimeImmutable, 1: ?\DateTimeImmutable}
+     */
+    private function getPeriodRange(string $period, \DateTimeImmutable $today): array
+    {
+        switch ($period) {
+            case 'all':
+                return [null, null];
+            case 'last_12_months':
+                return [$today->modify('-12 months'), $today];
+            default:
+                return [$today->setDate((int) $today->format('Y'), 1, 1), $today];
+        }
     }
 
     private function getWidgetOptions(): WidgetOptionBag

@@ -118,6 +118,23 @@ dashboards:
             description: dmkclub.member.dashboard.outstanding_fees.description
             icon_class:  fa-money
 
+        write_offs:
+            label:       dmkclub.member.dashboard.write_offs.title
+            route:       dmkclub_member_dashboard_write_offs
+            acl:         dmkclub_memberfee_view
+            description: dmkclub.member.dashboard.write_offs.description
+            icon_class:  fa-ban
+            configuration:
+                period:
+                    type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
+                    options:
+                        label: dmkclub.member.dashboard.write_offs.period.label
+                        choices:
+                            dmkclub.member.dashboard.write_offs.period.current_year: current_year
+                            dmkclub.member.dashboard.write_offs.period.last_12_months: last_12_months
+                            dmkclub.member.dashboard.write_offs.period.all: all
+                    show_on_widget: true
+
         fee_discounts:
             label:       dmkclub.member.dashboard.fee_discounts.title
             route:       dmkclub_member_dashboard_fee_discounts

@@ -207,6 +207,59 @@ class MemberFee extends ExtendMemberFee implements PdfAwareInterface, SepaDirect
     /**
      * @var integer
      */
+    #[ORM\Column(name: 'written_off_total', type: 'integer', nullable: true, options: ['default' => 0])]
+    #[ConfigField(
+        defaultValues: [
+            'dataaudit' => [
+                'auditable' => true,
+            ],
+        ],
+    )]
+    private $writtenOffTotal = 0;
+
+    /**
+     * @var \DateTime
+     */
+    #[ORM\Column(name: 'written_off_at', type: 'date', nullable: true)]
+    #[ConfigField(
+        defaultValues: [
+            'dataaudit' => [
+                'auditable' => true,
+            ],
+        ],
+    )]
+    private $writtenOffAt;
+
+    /**
+     * @var string
+     */
+    #[ORM\Column(name: 'written_off_reason', type: 'string', length: 255, nullable: true)]
+    #[ConfigField(
+        defaultValues: [
+            'dataaudit' => [
+                'auditable' => true,
+            ],
+        ],
+    )]
+    private $writtenOffReason;
+
+    /**
+     * @var User
+     */
+    #[ORM\ManyToOne(targetEntity: \Oro\Bundle\UserBundle\Entity\User::class)]
+    #[ORM\JoinColumn(name: 'written_off_by', referencedColumnName: 'id', onDelete: 'SET NULL')]
+    #[ConfigField(
+        defaultValues: [
+            'dataaudit' => [
+                'auditable' => true,
+            ],
+        ],
+    )]
+    private $writtenOffBy;
+
+    /**
+     * @var integer
+     */
     #[ORM\Column(name: 'correction_status', type: 'integer', nullable: true)]
     #[ConfigField(
         defaultValues: [
@@ -587,6 +640,89 @@ class MemberFee extends ExtendMemberFee implements PdfAwareInterface, SepaDirect
     public function setPayedTotal($value)
     {
         $this->payedTotal = $value;
+    }
+
+    public function getWrittenOffTotal(): int
+    {
+        return (int) $this->writtenOffTotal;
+    }
+
+    public function setWrittenOffTotal($value): self
+    {
+        $this->writtenOffTotal = (int) $value;
+
+        return $this;
+    }
+
+    public function getWrittenOffAt(): ?\DateTimeInterface
+    {
+        return $this->writtenOffAt;
+    }
+
+    public function setWrittenOffAt(?\DateTimeInterface $writtenOffAt): self
+    {
+        $this->writtenOffAt = $writtenOffAt;
+
+        return $this;
+    }
+
+    public function getWrittenOffReason(): ?string
+    {
+        return $this->writtenOffReason;
+    }
+
+    public function setWrittenOffReason(?string $writtenOffReason): self
+    {
+        $this->writtenOffReason = $writtenOffReason;
+
+        return $this;
+    }
+
+    public function getWrittenOffBy(): ?User
+    {
+        return $this->writtenOffBy;
+    }
+
+    public function setWrittenOffBy(?User $writtenOffBy): self
+    {
+        $this->writtenOffBy = $writtenOffBy;
+
+        return $this;
+    }
+
+    /**
+     * Offener Restbetrag nach Zahlungen und Abschreibungen (Cent).
+     */
+    public function getOpenTotal(): int
+    {
+        return max(
+            0,
+            (int) $this->getPriceTotal() - (int) $this->getPayedTotal() - $this->getWrittenOffTotal()
+        );
+    }
+
+    /**
+     * Schreibt einen Betrag (maximal den offenen Restbetrag) ab.
+     */
+    public function writeOff(
+        int $amount,
+        \DateTimeInterface $date,
+        ?string $reason = null,
+        ?User $user = null
+    ): self {
+        $amount = min(max(0, $amount), $this->getOpenTotal());
+        if ($amount <= 0) {
+            return $this;
+        }
+
+        $this->writtenOffTotal = $this->getWrittenOffTotal() + $amount;
+        $this->writtenOffAt = $date;
+        if (null !== $reason && '' !== trim($reason)) {
+            $this->writtenOffReason = trim($reason);
+        }
+        $this->writtenOffBy = $user;
+
+        return $this;
     }
 
     public function getCorrectionStatus()

@@ -116,13 +116,30 @@ dmkclub:
         dashboard.outstanding_fees.due_date: Due on
         dashboard.outstanding_fees.days_overdue: Days overdue
         dashboard.outstanding_fees.no_data: No outstanding fees.
-        dashboard.outstanding_fees.view_all: All fees
+        dashboard.outstanding_fees.view_all: All billings
         dashboard.outstanding_fees.bucket.not_due: Not yet due
         dashboard.outstanding_fees.bucket.days_1_30: 1–30 days
         dashboard.outstanding_fees.bucket.days_31_60: 31–60 days
         dashboard.outstanding_fees.bucket.days_61_90: 61–90 days
         dashboard.outstanding_fees.bucket.over_90: Over 90 days
         dashboard.outstanding_fees.bucket.no_due_date: No due date
+
+        dashboard.write_offs.title: Write-offs
+        dashboard.write_offs.description: Write-offs of membership fees in the selected period
+        dashboard.write_offs.total: Total written off
+        dashboard.write_offs.count: Number of fees
+        dashboard.write_offs.members: Affected members
+        dashboard.write_offs.date: Date
+        dashboard.write_offs.member: Member
+        dashboard.write_offs.amount: Amount
+        dashboard.write_offs.reason: Reason
+        dashboard.write_offs.without_reason: no reason
+        dashboard.write_offs.no_data: No write-offs in the selected period.
+        dashboard.write_offs.view_all: All billings
+        dashboard.write_offs.period.label: Period
+        dashboard.write_offs.period.current_year: Current year
+        dashboard.write_offs.period.last_12_months: Last 12 months
+        dashboard.write_offs.period.all: All
 
         dashboard.fee_discounts.title: Discounts
         dashboard.fee_discounts.description: Active and expiring member fee discounts
@@ -239,6 +256,7 @@ dmkclub:
             fee_admission.label:       Fee admission for new Members
             fee_discount.label:        Discount Fee
             fee_total.label:           Fee total
+            payed_total.label:         Paid fees
             fee_ages.label:            Fee group by age
             fee_ages.tooltip:          Start and end age for given fee amount.
             fee_age_raise_on_birthday.label: Fee update on birthday
@@ -310,9 +328,22 @@ dmkclub:
             start_date.label:    Start date
             remittance_information.label:   Remittance information
             direct_debit_mandate_id.label:  SEPA mandate id
+            written_off_total.label:        Written off
+            written_off_at.label:           Write-off date
+            written_off_reason.label:       Write-off reason
+            written_off_by.label:           Written off by
+            write_off.default_reason:       Write-off
             action:
                 mark_feecorrection: Mark fee correction
                 unmark_feecorrection: Unmark fee correction
+                write_off: Write off
+                write_off.title: Write off fees
+                write_off.reason_label: Reason
+                write_off.date_label: Write-off date
+                write_off.ok: Write off
+                write_off.cancel: Cancel
+                write_off.success: "{0} No fees were written off.|{1} One fee was written off.|]1,Inf[ %count% fees were written off."
+                write_off.error: Fees could not be written off.
                 send_memberfee:
                     label:             Send fee by email
                     success_message:   "{0} No fees were marked|{1} One fee was scheduled to sent. |]1,Inf[ %count% fees were scheduled to sent."

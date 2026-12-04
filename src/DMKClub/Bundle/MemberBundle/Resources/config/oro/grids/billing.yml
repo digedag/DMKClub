@@ -13,6 +13,7 @@ datagrids:
                     - mb.name
                     - mb.sign
                     - mb.feeTotal/100 As feeTotal
+                    - (SELECT SUM(f.payedTotal)/100 FROM DMKClub\Bundle\MemberBundle\Entity\MemberFee f WHERE f.billing = mb) As payedTotal
                     - mb.startDate
                     - mb.endDate
                     - mb.createdAt
@@ -26,6 +27,9 @@ datagrids:
                 label:         dmkclub.member.memberbilling.sign.label
             feeTotal:
                 label:         dmkclub.member.memberbilling.fee_total.label
+                frontend_type: currency
+            payedTotal:
+                label:         dmkclub.member.memberbilling.payed_total.label
                 frontend_type: currency
             startDate:
                 label:         dmkclub.member.memberbilling.start_date.label
@@ -57,6 +61,8 @@ datagrids:
                     data_name: mb.sign
                 feeTotal:
                     data_name: mb.feeTotal
+                payedTotal:
+                    data_name: payedTotal
                 startDate:
                     data_name: mb.startDate
                 endDate:

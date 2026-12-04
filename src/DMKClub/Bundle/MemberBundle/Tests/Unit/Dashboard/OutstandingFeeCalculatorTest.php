@@ -20,11 +20,13 @@ class OutstandingFeeCalculatorTest extends TestCase
             ['memberId' => 1, 'priceTotal' => 1000, 'payedTotal' => 400],
             ['memberId' => 1, 'priceTotal' => 500, 'payedTotal' => 500],
             ['memberId' => 2, 'priceTotal' => 300, 'payedTotal' => 800],
-            ['memberId' => 3, 'priceTotal' => 200, 'payedTotal' => 0],
+            ['memberId' => 3, 'priceTotal' => 200, 'payedTotal' => 0, 'writtenOffTotal' => 0],
+            ['memberId' => 4, 'priceTotal' => 1000, 'payedTotal' => 200, 'writtenOffTotal' => 800],
+            ['memberId' => 5, 'priceTotal' => 500, 'payedTotal' => 100, 'writtenOffTotal' => 100],
         ];
 
         self::assertSame(
-            ['totalOpen' => 800, 'count' => 2, 'members' => 2],
+            ['totalOpen' => 1100, 'count' => 3, 'members' => 3],
             $this->calculator->getSummary($fees)
         );
     }
@@ -36,7 +38,7 @@ class OutstandingFeeCalculatorTest extends TestCase
             ['priceTotal' => 100, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-06-20')],
             ['priceTotal' => 200, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-06-15')],
             ['priceTotal' => 300, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-06-10')],
-            ['priceTotal' => 400, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-05-01')],
+            ['priceTotal' => 400, 'payedTotal' => 0, 'writtenOffTotal' => 100, 'dueDate' => new \DateTimeImmutable('2024-05-01')],
             ['priceTotal' => 500, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-04-10')],
             ['priceTotal' => 600, 'payedTotal' => 0, 'dueDate' => new \DateTimeImmutable('2024-01-01')],
             ['priceTotal' => 700, 'payedTotal' => 0, 'dueDate' => null, 'billDate' => new \DateTimeImmutable('2024-06-01')],
@@ -46,7 +48,7 @@ class OutstandingFeeCalculatorTest extends TestCase
         self::assertSame([
             OutstandingFeeCalculator::BUCKET_NOT_DUE => 300,
             OutstandingFeeCalculator::BUCKET_DAYS_1_30 => 1000,
-            OutstandingFeeCalculator::BUCKET_DAYS_31_60 => 400,
+            OutstandingFeeCalculator::BUCKET_DAYS_31_60 => 300,
             OutstandingFeeCalculator::BUCKET_DAYS_61_90 => 500,
             OutstandingFeeCalculator::BUCKET_OVER_90 => 600,
             OutstandingFeeCalculator::BUCKET_NO_DUE_DATE => 800,

@@ -79,12 +79,13 @@ class MemberFeeRepository extends EntityRepository
                 'c.lastName',
                 'f.priceTotal',
                 'f.payedTotal',
+                'f.writtenOffTotal',
                 'f.dueDate',
                 'f.billDate'
             )
             ->join('f.member', 'm')
             ->leftJoin('m.contact', 'c')
-            ->where('COALESCE(f.priceTotal, 0) > COALESCE(f.payedTotal, 0)')
+            ->where('COALESCE(f.priceTotal, 0) > COALESCE(f.payedTotal, 0) + COALESCE(f.writtenOffTotal, 0)')
             ->getQuery()
             ->getArrayResult();
     }

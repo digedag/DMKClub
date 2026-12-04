@@ -5,6 +5,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use DMKClub\Bundle\MemberBundle\Entity\Member;
 use DMKClub\Bundle\MemberBundle\Entity\MemberBilling;
 use DMKClub\Bundle\MemberBundle\Entity\MemberFee;
+use Oro\Bundle\UserBundle\Entity\User;
 
 class MemberFeeManager
 {
@@ -36,6 +37,31 @@ class MemberFeeManager
                 $this->em->flush();
             }
         }
+    }
+
+    /**
+     * Schreibt den offenen Restbetrag eines Beitrags ab.
+     *
+     * @return bool true, wenn tatsächlich etwas abgeschrieben wurde
+     */
+    public function writeOff(
+        MemberFee $entity,
+        ?string $reason = null,
+        ?User $user = null,
+        ?\DateTimeInterface $date = null
+    ): bool {
+        if ($entity->getOpenTotal() <= 0) {
+            return false;
+        }
+
+        $entity->writeOff(
+            $entity->getOpenTotal(),
+            $date ?? new \DateTimeImmutable('today'),
+            $reason,
+            $user
+        );
+
+        return true;
     }
 
     /**

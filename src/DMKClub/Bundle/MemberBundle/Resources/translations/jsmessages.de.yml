@@ -1,0 +1,12 @@
+dmkclub:
+    member:
+        memberfee:
+            action:
+                write_off:
+                    title: Beiträge abschreiben
+                    reason_label: Grund
+                    date_label: Abschreibungsdatum
+                    ok: Abschreiben
+                    cancel: Abbrechen
+            write_off:
+                default_reason: Abschreibung

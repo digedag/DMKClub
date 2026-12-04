@@ -55,7 +55,7 @@ class DMKClubMemberBundleInstaller implements Installation, ExtendExtensionAware
      */
     public function getMigrationVersion()
     {
-        return 'v1_11';
+        return 'v1_13';
     }
 
     /**
@@ -302,6 +302,10 @@ class DMKClubMemberBundleInstaller implements Installation, ExtendExtensionAware
         $table->addColumn('name', 'string', ['notnull' => false,'length' => 255]);
         $table->addColumn('price_total', 'integer', ['notnull' => false]);
         $table->addColumn('payed_total', 'integer', ['notnull' => false]);
+        $table->addColumn('written_off_total', 'integer', ['notnull' => false, 'default' => 0]);
+        $table->addColumn('written_off_at', 'date', ['notnull' => false]);
+        $table->addColumn('written_off_reason', 'string', ['notnull' => false, 'length' => 255]);
+        $table->addColumn('written_off_by', 'integer', ['notnull' => false]);
         $table->addColumn('correction_status', 'integer', ['notnull' => false]);
         $table->addColumn('remittance_information', 'string', ['notnull' => false, 'length' => 120]);
         $table->addColumn('direct_debit_mandate_id', 'string', ['notnull' => false, 'length' => 50]);
@@ -321,6 +325,16 @@ class DMKClubMemberBundleInstaller implements Installation, ExtendExtensionAware
         $table->addIndex([
             'organization_id'
         ], 'IDX_B0418BD932C8A3DE', []);
+        $table->addIndex([
+            'written_off_by'
+        ], 'IDX_B0418BD96E742A36', []);
+        $table->addForeignKeyConstraint(
+            'oro_user',
+            ['written_off_by'],
+            ['id'],
+            ['onDelete' => 'SET NULL'],
+            'FK_B0418BD96E742A36'
+        );
     }
 
     /**

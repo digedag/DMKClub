@@ -18,7 +18,7 @@ class OutstandingFeeCalculator
     public const BUCKET_NO_DUE_DATE = 'no_due_date';
 
     /**
-     * @param array<int, array{memberId?: mixed, priceTotal?: mixed, payedTotal?: mixed}> $fees
+     * @param array<int, array{memberId?: mixed, priceTotal?: mixed, payedTotal?: mixed, writtenOffTotal?: mixed}> $fees
      *
      * @return array{totalOpen: int, count: int, members: int}
      */
@@ -49,7 +49,7 @@ class OutstandingFeeCalculator
     }
 
     /**
-     * @param array<int, array{priceTotal?: mixed, payedTotal?: mixed, dueDate?: mixed, billDate?: mixed}> $fees
+     * @param array<int, array{priceTotal?: mixed, payedTotal?: mixed, writtenOffTotal?: mixed, dueDate?: mixed, billDate?: mixed}> $fees
      *
      * @return array<string, int>
      */
@@ -99,7 +99,7 @@ class OutstandingFeeCalculator
 
     /**
      * @param array<int, array{memberId?: mixed, memberName?: mixed, firstName?: mixed, lastName?: mixed,
-     *     priceTotal?: mixed, payedTotal?: mixed, dueDate?: mixed, billDate?: mixed}> $fees
+     *     priceTotal?: mixed, payedTotal?: mixed, writtenOffTotal?: mixed, dueDate?: mixed, billDate?: mixed}> $fees
      *
      * @return array<int, array{memberId: int, memberName: string, open: int, dueDate: ?\DateTimeImmutable, daysOverdue: ?int}>
      */
@@ -142,11 +142,16 @@ class OutstandingFeeCalculator
     }
 
     /**
-     * @param array{priceTotal?: mixed, payedTotal?: mixed} $fee
+     * @param array{priceTotal?: mixed, payedTotal?: mixed, writtenOffTotal?: mixed} $fee
      */
     private function getOpenAmount(array $fee): int
     {
-        return max(0, (int) ($fee['priceTotal'] ?? 0) - (int) ($fee['payedTotal'] ?? 0));
+        return max(
+            0,
+            (int) ($fee['priceTotal'] ?? 0)
+            - (int) ($fee['payedTotal'] ?? 0)
+            - (int) ($fee['writtenOffTotal'] ?? 0)
+        );
     }
 
     /**

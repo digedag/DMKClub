@@ -10,6 +10,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 use DMKClub\Bundle\MemberBundle\Entity\MemberFee;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 class MemberFeeType extends AbstractType
@@ -53,6 +54,26 @@ class MemberFeeType extends AbstractType
 	        'mapped' => false,
 	        'label' => 'dmkclub.member.memberfee.payed_full.label'
 	    ]);
+
+	    $entity = $options['data'] ?? null;
+	    if ($entity instanceof MemberFee && null !== $entity->getId()) {
+	        $builder->add('writtenOffTotal', MoneyType::class, [
+	            'required' => false,
+	            'divisor' => 100,
+	            'label' => 'dmkclub.member.memberfee.written_off_total.label'
+	        ]);
+
+	        $builder->add('writtenOffAt', DateType::class, [
+	            'required' => false,
+	            'widget' => 'single_text',
+	            'label' => 'dmkclub.member.memberfee.written_off_at.label'
+	        ]);
+
+	        $builder->add('writtenOffReason', TextType::class, [
+	            'required' => false,
+	            'label' => 'dmkclub.member.memberfee.written_off_reason.label'
+	        ]);
+	    }
 
 	    $builder->add('directDebitMandateId', TextType::class, [
 	        'required' => false,

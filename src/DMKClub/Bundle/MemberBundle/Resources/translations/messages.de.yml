@@ -112,13 +112,30 @@ dmkclub:
         dashboard.outstanding_fees.due_date: Fällig am
         dashboard.outstanding_fees.days_overdue: Tage überfällig
         dashboard.outstanding_fees.no_data: Keine offenen Forderungen.
-        dashboard.outstanding_fees.view_all: Alle Beiträge
+        dashboard.outstanding_fees.view_all: Alle Abrechnungen
         dashboard.outstanding_fees.bucket.not_due: Noch nicht fällig
         dashboard.outstanding_fees.bucket.days_1_30: 1–30 Tage
         dashboard.outstanding_fees.bucket.days_31_60: 31–60 Tage
         dashboard.outstanding_fees.bucket.days_61_90: 61–90 Tage
         dashboard.outstanding_fees.bucket.over_90: über 90 Tage
         dashboard.outstanding_fees.bucket.no_due_date: Ohne Fälligkeit
+
+        dashboard.write_offs.title: Abschreibungen
+        dashboard.write_offs.description: Abschreibungen von Mitgliedsbeiträgen im gewählten Zeitraum
+        dashboard.write_offs.total: Abgeschrieben gesamt
+        dashboard.write_offs.count: Anzahl Beiträge
+        dashboard.write_offs.members: Betroffene Mitglieder
+        dashboard.write_offs.date: Datum
+        dashboard.write_offs.member: Mitglied
+        dashboard.write_offs.amount: Betrag
+        dashboard.write_offs.reason: Grund
+        dashboard.write_offs.without_reason: ohne Grund
+        dashboard.write_offs.no_data: Keine Abschreibungen im gewählten Zeitraum.
+        dashboard.write_offs.view_all: Alle Abrechnungen
+        dashboard.write_offs.period.label: Zeitraum
+        dashboard.write_offs.period.current_year: Aktuelles Jahr
+        dashboard.write_offs.period.last_12_months: Letzte 12 Monate
+        dashboard.write_offs.period.all: Alle
 
         dashboard.fee_discounts.title: Ermäßigungen
         dashboard.fee_discounts.description: Laufende und bald auslaufende Ermäßigungen
@@ -225,6 +242,7 @@ dmkclub:
             block.processor_settings: Einstellungen
             data_channel.label:   Kanal
             fee_total.label:      Gesamtsumme
+            payed_total.label:    Bezahlte Beiträge
             start_date.label:     Startdatum
             end_date.label:       Enddatum
             export_filesystem.label: Ziel für PDF-Export
@@ -298,9 +316,22 @@ dmkclub:
             start_date.label:    Startdatum
             remittance_information.label:   Verwendungszweck
             direct_debit_mandate_id.label:  SEPA Mandatsreferenz
+            written_off_total.label:        Abgeschrieben
+            written_off_at.label:           Abschreibungsdatum
+            written_off_reason.label:       Abschreibungsgrund
+            written_off_by.label:           Abgeschrieben von
+            write_off.default_reason:       Abschreibung
             action:
                 mark_feecorrection: Korrektur markieren
                 unmark_feecorrection: Korrektur entfernen
+                write_off: Abschreiben
+                write_off.title: Beiträge abschreiben
+                write_off.reason_label: Grund
+                write_off.date_label: Abschreibungsdatum
+                write_off.ok: Abschreiben
+                write_off.cancel: Abbrechen
+                write_off.success: "{0} Keine Beiträge abgeschrieben.|{1} Ein Beitrag wurde abgeschrieben.|]1,Inf[ %count% Beiträge wurden abgeschrieben."
+                write_off.error: Beiträge konnten nicht abgeschrieben werden.
                 send_memberfee:
                     label:            Rechnung versenden
                     success_message:  "{0} Es wurden keine Rechnungen markiert.|{1} Eine Rechnung zum Versand angemeldet. |]1,Inf[ %count% Rechnungen wurden zum Versand angemeldet."

@@ -12,6 +12,9 @@ datagrids:
                     - f.id
                     - f.priceTotal As priceTotal
                     - f.payedTotal As payedTotal
+                    - f.writtenOffTotal As writtenOffTotal
+                    - f.writtenOffAt
+                    - f.writtenOffReason
                     - >
                         (SELECT count(p.flag) FROM DMKClubMemberBundle:MemberFeePosition p 
                         WHERE p.flag = 'FEECORRECTION' AND p.memberFee = f) As corrected
@@ -52,6 +55,16 @@ datagrids:
 #                    editor:
 #                        view:  oroform/js/app/views/editor/number-editor-view
 #                        view:  dmkclubbasics/js/app/views/editor/cent-editor-view
+            writtenOffTotal:
+                label:         dmkclub.member.memberfee.written_off_total.label
+                frontend_type: currency
+                divisor:       100
+                data_name:     writtenOffTotal
+            writtenOffAt:
+                label:         dmkclub.member.memberfee.written_off_at.label
+                frontend_type: date
+            writtenOffReason:
+                label:         dmkclub.member.memberfee.written_off_reason.label
             billDate:
                 label:         dmkclub.member.memberfee.bill_date.label
                 frontend_type: date
@@ -101,6 +114,18 @@ datagrids:
                     type:      number
                     data_name: f.payedTotal
                     divisor:   100
+                writtenOffTotal:
+                    type:      number
+                    data_name: f.writtenOffTotal
+                    divisor:   100
+                writtenOffAt:
+                    type:      date
+                    data_name: f.writtenOffAt
+                    enabled:   false
+                writtenOffReason:
+                    type:      string
+                    data_name: f.writtenOffReason
+                    enabled:   false
                 createdAt:
                     type:      datetime
                     data_name: f.createdAt
@@ -133,6 +158,12 @@ datagrids:
                     data_name: f.priceTotal
                 payedTotal:
                     data_name: f.payedTotal
+                writtenOffTotal:
+                    data_name: f.writtenOffTotal
+                writtenOffAt:
+                    data_name: f.writtenOffAt
+                writtenOffReason:
+                    data_name: f.writtenOffReason
                 billDate:
                     data_name: f.billDate
                 dueDate:
@@ -434,6 +465,19 @@ datagrids:
                 data_identifier: f.id
                 label: dmkclub.member.memberfee.action.unmark_feecorrection
                 icon: minus
+            writeoff:
+                type: ajax
+                frontend_type: writeoff-mass
+                entity_name: "%dmkclub_member.memberfee.entity.class%"
+                data_identifier: f.id
+                handler: dmkclub_member.datagrid.mass_action.write_off_fee_handler
+                label: dmkclub.member.memberfee.action.write_off
+                icon: ban
+                acl_resource: dmkclub_memberfee_update
+                confirmation: false
+                defaultMessages:
+                    success: dmkclub.member.memberfee.action.write_off.success
+                    error: dmkclub.member.memberfee.action.write_off.error
         options:
             export: true
 
@@ -521,6 +565,19 @@ datagrids:
                 data_identifier: f.id
                 label: dmkclub.member.memberfee.action.unmark_feecorrection
                 icon: minus
+            writeoff:
+                type: ajax
+                frontend_type: writeoff-mass
+                entity_name: "%dmkclub_member.memberfee.entity.class%"
+                data_identifier: f.id
+                handler: dmkclub_member.datagrid.mass_action.write_off_fee_handler
+                label: dmkclub.member.memberfee.action.write_off
+                icon: ban
+                acl_resource: dmkclub_memberfee_update
+                confirmation: false
+                defaultMessages:
+                    success: dmkclub.member.memberfee.action.write_off.success
+                    error: dmkclub.member.memberfee.action.write_off.error
 
 # Positions Grid
 

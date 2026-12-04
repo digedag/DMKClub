@@ -20,6 +20,17 @@ services:
             - '@DMKClub\Bundle\MemberBundle\Entity\Manager\MemberFeeManager'
             - "@logger"
 
+    dmkclub_member.datagrid.mass_action.write_off_fee_handler:
+        class: DMKClub\Bundle\MemberBundle\DataGrid\Extension\MassAction\MemberFeeWriteOffHandler
+        public: true
+        arguments:
+            - "@doctrine.orm.entity_manager"
+            - "@translator"
+            - "@security.authorization_checker"
+            - '@DMKClub\Bundle\MemberBundle\Entity\Manager\MemberFeeManager'
+            - "@oro_security.token_accessor"
+            - "@logger"
+
     DMKClub\Bundle\MemberBundle\DataGrid\Extension\MassAction\SendMemberFeeAction:
         shared: false
         tags:
