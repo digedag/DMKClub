@@ -44,7 +44,7 @@ class SendMemberFeeAction extends AbstractMassAction
             $options['frontend_handle'] = 'ajax';
         }
 
-        $options['confirmation'] = true;
+        $options['confirmation'] = false;
 
         return parent::setOptions($options);
     }

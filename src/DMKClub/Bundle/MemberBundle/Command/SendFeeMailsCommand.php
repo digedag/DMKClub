@@ -7,9 +7,11 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use Oro\Bundle\EmailBundle\Entity\EmailTemplate;
 use Oro\Bundle\LocaleBundle\Model\LocaleSettings;
 
 use DMKClub\Bundle\MemberBundle\Entity\MemberFee;
@@ -65,7 +67,14 @@ class SendFeeMailsCommand extends Command
 
     protected function configure()
     {
-        $this->addArgument('ids', InputArgument::REQUIRED, 'commaseperated id of fees to send');
+        $this
+            ->addArgument('ids', InputArgument::REQUIRED, 'commaseperated id of fees to send')
+            ->addOption(
+                'template',
+                't',
+                InputOption::VALUE_REQUIRED,
+                'ID or name of the email template used to send the fee'
+            );
     }
 
     /**
@@ -93,7 +102,8 @@ class SendFeeMailsCommand extends Command
         $this->output = $output;
         $ids = $input->getArgument('ids');
         try {
-            $result = $this->processEmails(explode(',', $ids));
+            $template = $this->resolveEmailTemplate($input->getOption('template'));
+            $result = $this->processEmails(explode(',', $ids), $template);
             $output->writeln(sprintf('<info>Job finished</info> with %d processed fees and %d errors', $result['cnt'], $result['errors']));
         } catch (\Exception $e) {
             $output->writeln(sprintf('<error>Job failed</error>'));
@@ -105,7 +115,40 @@ class SendFeeMailsCommand extends Command
         return Command::SUCCESS;
     }
 
-    protected function processEmails($feeIds)
+    protected function resolveEmailTemplate($templateOption): EmailTemplate
+    {
+        if (!$templateOption) {
+            throw new \InvalidArgumentException('The "--template" option is required.');
+        }
+
+        $repository = $this->getEntityManager()->getRepository(EmailTemplate::class);
+        if (ctype_digit((string) $templateOption)) {
+            /** @var EmailTemplate|null $template */
+            $template = $repository->find((int) $templateOption);
+        } else {
+            /** @var EmailTemplate|null $template */
+            $template = $repository->findOneBy([
+                'name' => $templateOption,
+                'entityName' => MemberFee::class,
+            ]);
+        }
+
+        if (!$template) {
+            throw new \InvalidArgumentException(sprintf('Email template "%s" not found.', $templateOption));
+        }
+
+        if ($template->getEntityName() !== MemberFee::class) {
+            throw new \InvalidArgumentException(sprintf(
+                'Email template "%s" is not assigned to "%s".',
+                $template->getName(),
+                MemberFee::class
+            ));
+        }
+
+        return $template;
+    }
+
+    protected function processEmails($feeIds, EmailTemplate $template)
     {
         $iteration = 0;
         $errorCnt = 0;
@@ -114,9 +157,19 @@ class SendFeeMailsCommand extends Command
             $entity = $this->getEntityManager()
                 ->getRepository(MemberFee::class)
                 ->find($feeId);
+            if (!$entity instanceof MemberFee) {
+                $msg = sprintf('Fee mailing failed: member fee with id "%s" not found.', $feeId);
+                $this->log($msg);
+                $this->output->writeln($msg);
+                $errorCnt += 1;
+                continue;
+            }
+
             try {
+                $this->assertTemplateMatchesFee($template, $entity);
+
                 // SEND EMAIL
-                $this->getMailer()->sendBillToMemberEmail($entity);
+                $this->getMailer()->sendBillToMemberEmail($entity, $template);
             } catch (TemplateNotFoundException $tnfe) {
                 $this->output->writeln($tnfe->getMessage());
                 $this->log($tnfe->getMessage());
@@ -141,6 +194,21 @@ class SendFeeMailsCommand extends Command
             'cnt' => $iteration,
             'errors' => $errorCnt
         ];
+    }
+
+    protected function assertTemplateMatchesFee(EmailTemplate $template, MemberFee $fee): void
+    {
+        $templateOrganization = $template->getOrganization();
+        $feeOrganization = $fee->getOrganization();
+        if ($templateOrganization && $feeOrganization
+            && $templateOrganization->getId() !== $feeOrganization->getId()
+        ) {
+            throw new \InvalidArgumentException(sprintf(
+                'Email template "%s" belongs to another organization than member fee %d.',
+                $template->getName(),
+                $fee->getId()
+            ));
+        }
     }
 
     protected function log($msg)

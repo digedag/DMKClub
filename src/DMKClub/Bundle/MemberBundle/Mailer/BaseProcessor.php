@@ -150,6 +150,23 @@ class BaseProcessor
             throw new TemplateNotFoundException(sprintf('No email template "%s" found.', $emailTemplateName));
         }
 
+        return $this->sendEmailTemplate($emailHolder, $emailTemplate, $emailTemplateParams, $attachments);
+    }
+
+    /**
+     * @param EmailHolderInterface        $emailHolder
+     * @param EmailTemplateInterface      $emailTemplate
+     * @param array                       $emailTemplateParams
+     * @param array                       $attachments
+     *
+     * @return int
+     */
+    public function sendEmailTemplate(
+        EmailHolderInterface $emailHolder,
+        EmailTemplateInterface $emailTemplate,
+        array $emailTemplateParams = [],
+        array $attachments = []
+    ) {
         return $this->sendEmail(
             $emailHolder,
             $this->renderer->compileMessage($emailTemplate, $emailTemplateParams),

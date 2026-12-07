@@ -1,19 +1,22 @@
 <?php
 namespace DMKClub\Bundle\MemberBundle\DataGrid\Extension\MassAction;
 
-use Doctrine\ORM\Query;
+use Doctrine\ORM\EntityManagerInterface;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use Oro\Bundle\CronBundle\Async\CommandRunner;
+use Oro\Bundle\CronBundle\Async\Topic\RunCommandTopic;
 use Oro\Bundle\DataGridBundle\Extension\MassAction\MassActionHandlerInterface;
 use Oro\Bundle\DataGridBundle\Extension\MassAction\MassActionHandlerArgs;
 use Oro\Bundle\DataGridBundle\Extension\MassAction\MassActionResponse;
 use Oro\Bundle\DataGridBundle\Extension\MassAction\MassActionResponseInterface;
 use Oro\Bundle\DataGridBundle\Datasource\Orm\IterableResultInterface;
+use Oro\Bundle\EmailBundle\Entity\EmailTemplate;
 
 use Psr\Log\LoggerInterface;
 
+use DMKClub\Bundle\MemberBundle\Entity\MemberFee;
 use DMKClub\Bundle\MemberBundle\Entity\Manager\MemberFeeManager;
 use DMKClub\Bundle\MemberBundle\Mailer\Processor;
 use DMKClub\Bundle\MemberBundle\Command\SendFeeMailsCommand;
@@ -36,6 +39,9 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
     /** @var MemberFeeManager */
     protected $feeManager;
 
+    /** @var EntityManagerInterface */
+    protected $entityManager;
+
     /** @var Processor */
     protected $mailer;
 
@@ -54,6 +60,7 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
         TranslatorInterface $translator,
         AuthorizationCheckerInterface $authorizationChecker,
         MemberFeeManager $feeManager,
+        EntityManagerInterface $entityManager,
         Processor $mailer,
         CommandRunner $commandRunner,
         LoggerInterface $logger
@@ -62,6 +69,7 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
         $this->translator = $translator;
         $this->securityFacade = $authorizationChecker;
         $this->feeManager = $feeManager;
+        $this->entityManager = $entityManager;
         $this->mailer = $mailer;
         $this->commandRunner = $commandRunner;
         $this->logger = $logger;
@@ -84,7 +92,8 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
 
         try {
             set_time_limit(0);
-            $result = $this->handleSendMemberFee($options, $data, $results);
+            $templateId = $this->resolveTemplateId($data);
+            $result = $this->handleSendMemberFee($options, $templateId, $results);
         } catch (\Exception $e) {
             $this->logger->error('Send member fee failed.', [
                 'exception' => $e,
@@ -98,14 +107,38 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
     }
 
     /**
+     * @param array $data
+     *
+     * @return int
+     */
+    protected function resolveTemplateId(array $data)
+    {
+        $templateId = isset($data['template']) ? (int) $data['template'] : 0;
+        if ($templateId <= 0) {
+            throw new \InvalidArgumentException('No email template was selected.');
+        }
+
+        $template = $this->entityManager
+            ->getRepository(EmailTemplate::class)
+            ->find($templateId);
+        if (!$template instanceof EmailTemplate || $template->getEntityName() !== MemberFee::class) {
+            throw new \InvalidArgumentException(sprintf(
+                'Email template with id "%d" is not available for member fees.',
+                $templateId
+            ));
+        }
+
+        return $templateId;
+    }
+
+    /**
      *
      * @param array $options
-     * @param array $data
-     * @param Query $query
-     *            Die Query des Datagrids
-     * @return [] keys: iteration, errors
+     * @param int   $templateId
+     * @param IterableResultInterface $results
+     * @return array keys: iteration, errors
      */
-    protected function handleSendMemberFee($options, $data, IterableResultInterface $results)
+    protected function handleSendMemberFee($options, $templateId, IterableResultInterface $results)
     {
         $iteration = 0;
         $idBag = [];
@@ -115,42 +148,65 @@ class SendMemberFeeHandler implements MassActionHandlerInterface
             $idBag[] = $entityId;
 
             if (($iteration % self::FLUSH_BATCH_SIZE) === 0) {
-                $this->scheduleSendCommand($idBag);
+                $this->scheduleSendCommand($idBag, $templateId);
                 $idBag = [];
             }
         }
         if (!empty($idBag)) {
-            $this->scheduleSendCommand($idBag);
+            $this->scheduleSendCommand($idBag, $templateId);
         }
 
         return $iteration;
     }
 
-    protected function scheduleSendCommand($ids)
+    protected function scheduleSendCommand($ids, $templateId)
     {
         $batchSet = [80, 40, 20, 10, 5];
+        $scheduled = false;
         foreach ($batchSet as $batchSize) {
             $chunks = array_chunk($ids, $batchSize);
             $this->logger->debug('BATCHES', ['size' => $batchSize, 'c'=>count($chunks),'chunks' => $chunks]);
             // Wenn der erste passt, dann passen alle
-            if ($this->hasValidCommand($chunks[0])) {
+            if ($this->hasValidCommand($chunks[0], $templateId)) {
                 foreach ($chunks as $chunk) {
-                    $this->logger->info('SEND CHUNK! '. $batchSize, ['c' => $chunk]);
-                    $this->commandRunner->run(SendFeeMailsCommand::NAME, ['ids' => implode(',', $chunk)]);
+                    $this->logger->info('SEND CHUNK! '. $batchSize, [
+                        'c' => $chunk,
+                        'template' => $templateId,
+                    ]);
+                    $this->commandRunner->run(SendFeeMailsCommand::NAME, [
+                        'ids' => implode(',', $chunk),
+                        '--template' => $templateId,
+                    ]);
                 }
+                $scheduled = true;
                 break;
             }
         }
+
+        if (!$scheduled) {
+            throw new \RuntimeException(sprintf(
+                'Could not schedule fee mailing for %d ids: command name is too long.',
+                count($ids)
+            ));
+        }
     }
+
     /**
      * Check if maximum command length is lower then 255 chars. This is limit of column "name" in table "oro_message_queue_job_unique"
      * @param array $ids
+     * @param int   $templateId
      */
-    protected function hasValidCommand($ids)
+    protected function hasValidCommand($ids, $templateId)
     {
-        // "oro:cron:run_command:dmkclub:send:fee-ids=32560,3244 => max 255 Zeichen
-        $cmd = sprintf('oro:cron:run_command:%s-%s', SendFeeMailsCommand::NAME, 'ids='.implode(',', $ids));
-        return strlen($cmd) < 255;
+        $jobName = (new RunCommandTopic())->createJobName([
+            'command' => SendFeeMailsCommand::NAME,
+            'arguments' => [
+                'ids' => implode(',', $ids),
+                '--template' => $templateId,
+            ],
+        ]);
+
+        return strlen($jobName) < 255;
     }
 
     /**

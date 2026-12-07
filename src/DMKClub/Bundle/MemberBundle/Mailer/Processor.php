@@ -6,6 +6,7 @@ use Doctrine\Persistence\ObjectManager;
 use Gaufrette\File;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Oro\Bundle\ConfigBundle\Config\ConfigManager;
+use Oro\Bundle\EmailBundle\Entity\EmailTemplate;
 use Oro\Bundle\EmailBundle\Provider\EmailRenderer;
 use Oro\Bundle\EmailBundle\Tools\EmailHolderHelper;
 use Oro\Bundle\EmailBundle\Sender\EmailModelSender;
@@ -17,7 +18,6 @@ use DMKClub\Bundle\BasicsBundle\PDF\Manager;
 
 class Processor extends BaseProcessor
 {
-    const TEMPLATE_FEE_TO_MEMBER    = 'dmkclub_fee_to_member';
     /** @var Manager */
     protected $pdfManager;
 
@@ -34,11 +34,12 @@ class Processor extends BaseProcessor
         $this->pdfManager = $pdfManager;
     }
     /**
-     * @param MemberFee $fee
+     * @param MemberFee     $fee
+     * @param EmailTemplate $template
      *
      * @return int number of emails sent
      */
-    public function sendBillToMemberEmail(MemberFee $fee)
+    public function sendBillToMemberEmail(MemberFee $fee, EmailTemplate $template)
     {
         $member = $fee->getMember();
         // Create PDF
@@ -50,9 +51,9 @@ class Processor extends BaseProcessor
         $attachment = new Attachment($file);
         $file->delete();
 
-        return $this->getEmailTemplateAndSendEmail(
+        return $this->sendEmailTemplate(
             $member,
-            static::TEMPLATE_FEE_TO_MEMBER,
+            $template,
             ['entity' => $fee],
             [$attachment]
         );

@@ -180,6 +180,13 @@ services:
         tags:
             - { name: kernel.event_listener, event: oro_activity.add_activity, method: addMember2EmailContext }
 
+    DMKClub\Bundle\MemberBundle\EventListener\DataGrid\FeeMailTemplateGridListener:
+        arguments:
+            - "@doctrine"
+            - "@oro_email.email_template_organization_provider"
+        tags:
+            - { name: kernel.event_listener, event: oro_datagrid.datagrid.build.before, method: onBuildBefore }
+
     DMKClub\Bundle\MemberBundle\EventListener\MemberChangeListener:
         tags:
             - { name: doctrine.event_listener, event: prePersist }
