@@ -8,5 +8,13 @@ dmkclub:
                     date_label: Abschreibungsdatum
                     ok: Abschreiben
                     cancel: Abbrechen
+                send_memberfee:
+                    dialog_title: Rechnung versenden
+                    template:
+                        label: Vorlage
+                        placeholder: Bitte Vorlage wählen
+                    no_templates: Es sind keine E-Mail-Vorlagen für Mitgliedsbeiträge vorhanden.
+                    send: Senden
+                    cancel: Abbrechen
             write_off:
                 default_reason: Abschreibung

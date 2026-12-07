@@ -8,5 +8,13 @@ dmkclub:
                     date_label: Write-off date
                     ok: Write off
                     cancel: Cancel
+                send_memberfee:
+                    dialog_title: Send fee by email
+                    template:
+                        label: Template
+                        placeholder: Please select a template
+                    no_templates: No email templates for membership fees are available.
+                    send: Send
+                    cancel: Cancel
             write_off:
                 default_reason: Write-off

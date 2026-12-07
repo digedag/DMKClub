@@ -335,13 +335,6 @@ dmkclub:
                 send_memberfee:
                     label:            Rechnung versenden
                     success_message:  "{0} Es wurden keine Rechnungen markiert.|{1} Eine Rechnung zum Versand angemeldet. |]1,Inf[ %count% Rechnungen wurden zum Versand angemeldet."
-                    dialog_title:     Rechnung versenden
-                    template:
-                        label:        Vorlage
-                        placeholder:  Bitte Vorlage wählen
-                    no_templates:     Es sind keine E-Mail-Vorlagen für Mitgliedsbeiträge vorhanden.
-                    send:             Senden
-                    cancel:           Abbrechen
                 download_bill:   Rechnung herunterladen
                 export_bill:     Rechnung exportieren
                 show_positions:  Positionen anzeigen
