@@ -80,8 +80,8 @@ class TwigTemplateType extends AbstractType
             ->add('orientation', ChoiceType::class, [
                 'label' => 'dmkclub.basics.twigtemplate.orientation.label',
                 'choices' => [
-                    'P' => 'Portrait',
-                    'L' => 'Landscape'
+                    'Portrait' => 'P',
+                    'Landscape' => 'L'
                 ]
             ])
             ->add('pageFormat', TextareaType::class, [

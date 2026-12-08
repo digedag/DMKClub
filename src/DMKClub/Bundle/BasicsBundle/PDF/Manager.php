@@ -190,13 +190,17 @@ class Manager
     /**
      * Auswahlliste für Form
      *
+     * Liefert die Form von Symfony ChoiceType: Label => technischer Name.
+     * Nur so wird der gespeicherte Generatorname (z. B. "membercard")
+     * als ausgewählter Eintrag erkannt.
+     *
      * @return array
      */
     public function getVisibleGeneratorChoices()
     {
         $choices = [];
         foreach ($this->getGenerators() as $generator) {
-            $choices[$generator->getName()] = $generator->getLabel();
+            $choices[$generator->getLabel()] = $generator->getName();
         }
         return $choices;
     }
