@@ -86,7 +86,8 @@ class TwigTemplateType extends AbstractType
             ])
             ->add('pageFormat', TextareaType::class, [
                 'required' => true,
-                'label' => 'dmkclub.basics.twigtemplate.page_format.label'
+                'label' => 'dmkclub.basics.twigtemplate.page_format.label',
+                'tooltip' => 'dmkclub.basics.twigtemplate.page_format.tooltip'
             ]);
     }
 

@@ -292,7 +292,9 @@ class TwigTemplate {
 	 */
 	public function setPageFormatStructured($value) {
 		if(is_array($value)) {
-			$value = Yaml::dump($value);
+			// Inline-Notation "[86.6, 54.1]" statt YAML-Blockliste, damit das
+			// Formularfeld lesbar bleibt.
+			$value = Yaml::dump($value, 0);
 		}
 		$this->setPageFormat($value);
 	}

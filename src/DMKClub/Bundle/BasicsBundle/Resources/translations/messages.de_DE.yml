@@ -7,6 +7,9 @@ dmkclub:
           id.label:            Id
           generator.label:     PDF Generator
           entity_name.label:   Entity
+          orientation.label:   Ausrichtung
+          page_format.label:   Seitenformat
+          page_format.tooltip: "Breite und Höhe in Millimetern, z. B. [86.6, 54.1]. Alternativ ein Formatname wie A4, A5 oder LETTER."
         privilege:
             category.dmkclub_data.label: DMKClub Daten
             export.download: Dateien herunterladen
