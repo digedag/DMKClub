@@ -104,6 +104,30 @@ class TwigTemplate {
 
 	/**
 	 * @var string
+	 * Entity class this template is intended for
+	 */
+	#[ORM\Column(name: 'entity_name', type: 'string', length: 255, nullable: true)]
+	#[ConfigField(
+	    defaultValues: [
+	        'dataaudit' => [
+	            'auditable' => true,
+	        ],
+	    ],
+	)]
+	private $entityName;
+
+	public function getEntityName() {
+	    return $this->entityName;
+	}
+
+	public function setEntityName($value) {
+	    $this->entityName = $value;
+
+	    return $this;
+	}
+
+	/**
+	 * @var string
 	 */
 	#[ORM\Column(name: 'orientation', type: 'string', length: 50, nullable: true)]
 	#[ConfigField(

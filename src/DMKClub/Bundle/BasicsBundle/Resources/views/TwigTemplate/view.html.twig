@@ -30,6 +30,8 @@
     {% set infoWidget %}
         <div class="responsive-cell">
 						{{ UI.renderProperty('dmkclub.basics.twigtemplate.name.label'|trans, entity.name) }}
+						{{ UI.renderProperty('dmkclub.basics.twigtemplate.entity_name.label'|trans, entity.entityName ? entity.entityName : '-') }}
+						{{ UI.renderProperty('dmkclub.basics.twigtemplate.generator.label'|trans, entity.generator ? entity.generator : '-') }}
         </div>
     {% endset %}
 

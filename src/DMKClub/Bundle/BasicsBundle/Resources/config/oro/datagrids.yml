@@ -11,6 +11,8 @@ datagrids:
                 select:
                     - t.id
                     - t.name
+                    - t.entityName
+                    - t.generator
                     - t.createdAt
                     - t.updatedAt
                 from:
@@ -18,6 +20,10 @@ datagrids:
         columns:
             name:
                 label:         dmkclub.basics.twigtemplate.name.label
+            entityName:
+                label:         dmkclub.basics.twigtemplate.entity_name.label
+            generator:
+                label:         dmkclub.basics.twigtemplate.generator.label
             createdAt:
                 label:         oro.ui.created_at
                 frontend_type: datetime
@@ -38,6 +44,10 @@ datagrids:
             columns:
                 name:
                     data_name: t.name
+                entityName:
+                    data_name: t.entityName
+                generator:
+                    data_name: t.generator
                 createdAt:
                     data_name: t.createdAt
                 updatedAt:
@@ -49,6 +59,12 @@ datagrids:
                 name:
                     type: string
                     data_name: t.name
+                entityName:
+                    type: string
+                    data_name: t.entityName
+                generator:
+                    type: string
+                    data_name: t.generator
                 createdAt:
                     type:      datetime
                     data_name: t.createdAt

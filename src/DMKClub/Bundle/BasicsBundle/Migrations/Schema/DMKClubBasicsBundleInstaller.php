@@ -14,7 +14,7 @@ class DMKClubBasicsBundleInstaller implements Installation
 	 */
 	public function getMigrationVersion()
 	{
-	    return 'v1_0';
+	    return 'v1_1';
 	}
 
 	/**
@@ -42,6 +42,7 @@ class DMKClubBasicsBundleInstaller implements Installation
 		$table->addColumn('user_owner_id', 'integer', ['notnull' => false]);
 		$table->addColumn('name', 'string', ['notnull' => false, 'length' => 255]);
 		$table->addColumn('generator', 'string', ['notnull' => false, 'length' => 255]);
+		$table->addColumn('entity_name', 'string', ['notnull' => false, 'length' => 255]);
 		$table->addColumn('template', 'text', []);
 		$table->addColumn('created_at', 'datetime', []);
 		$table->addColumn('updated_at', 'datetime', []);

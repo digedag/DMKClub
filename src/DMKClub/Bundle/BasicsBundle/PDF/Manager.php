@@ -7,7 +7,6 @@ use Oro\Bundle\ImportExportBundle\File\FileManager;
 use Oro\Bundle\GaufretteBundle\FileManager as GaufretteFileManager;
 
 use DMKClub\Bundle\BasicsBundle\Entity\TwigTemplate;
-use Twig\Environment;
 
 /**
  * Class PDF-Manager
@@ -22,9 +21,6 @@ class Manager
      */
     protected $generators = [];
 
-    /** @var \TCPDF */
-    protected $tcpdf;
-
     /** @var FileManager */
     protected $fileManager;
 
@@ -34,17 +30,16 @@ class Manager
     /** @var Logger */
     protected $logger;
 
-    /** Environment */
-    protected $twig;
+    /** @var HtmlPdfRenderer */
+    protected $htmlPdfRenderer;
 
-    /**
-     *
-     * @param \TCPDF $tcpdf
-     */
-    public function __construct(\Qipsius\TCPDFBundle\Controller\TCPDFController $tcpdf, Environment $twig, FileManager $fm, GaufretteFileManager $gaufretteFileManager, Logger $logger)
-    {
-        $this->tcpdf = $tcpdf;
-        $this->twig = clone $twig;
+    public function __construct(
+        HtmlPdfRenderer $htmlPdfRenderer,
+        FileManager $fm,
+        GaufretteFileManager $gaufretteFileManager,
+        Logger $logger
+    ) {
+        $this->htmlPdfRenderer = $htmlPdfRenderer;
         $this->fileManager = $fm;
         $this->gaufretteFileManager = $gaufretteFileManager;
         $this->logger = $logger;
@@ -147,31 +142,7 @@ class Manager
      */
     public function generateByTemplate(TwigTemplate $twigTemplate, $filename, array $context = array())
     {
-        // Zuerst das HTML erzeugen
-        $template = $this->twig->createTemplate($twigTemplate->getTemplate());
-        $html = $template->render($context);
-
-        // mit Daten aus Template initialisieren
-        $orientation = $twigTemplate->getOrientation() ? $twigTemplate->getOrientation() : 'P';
-        // Format kann auch ein assoziatives Array sein.
-        $pageFormat = $twigTemplate->getPageFormat() ? $twigTemplate->getPageFormatStructured() : 'A4';
-        $pdf_a = true;
-
-        $pdf = $this->tcpdf->create($orientation, PDF_UNIT, $pageFormat, true, 'UTF-8', false, $pdf_a);
-
-        $pdf->SetAuthor('dmkclub');
-        // $pdf->SetTitle('Prueba TCPDF');
-        // $pdf->SetSubject('Your client');
-        // $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
-        $pdf->setFontSubsetting(true);
-
-        $pdf->SetFont('helvetica', '', 11, '', true);
-        $pdf->AddPage();
-
-        $pdf->writeHTML($html);
-        $pdf->lastPage();
-
-        $pdf->Output($filename, 'F');
+        $this->htmlPdfRenderer->render($twigTemplate, $filename, $context);
     }
 
     /**

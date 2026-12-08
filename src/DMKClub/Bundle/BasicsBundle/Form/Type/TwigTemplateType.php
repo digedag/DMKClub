@@ -9,6 +9,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use Oro\Bundle\EntityBundle\Form\Type\EntityChoiceType;
+
 use DMKClub\Bundle\BasicsBundle\PDF\Manager;
 
 class TwigTemplateType extends AbstractType
@@ -51,6 +53,11 @@ class TwigTemplateType extends AbstractType
         $builder->add('name', TextType::class, [
                 'required' => true,
                 'label' => 'dmkclub.basics.twigtemplate.name.label'
+            ])
+            ->add('entityName', EntityChoiceType::class, [
+                'required' => false,
+                'label' => 'dmkclub.basics.twigtemplate.entity_name.label',
+                'configs' => ['allowClear' => true],
             ])
             ->add('template', TextareaType::class, [
                 'required' => false,

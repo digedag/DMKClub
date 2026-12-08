@@ -6,6 +6,7 @@ dmkclub:
           entity_description:  Represents Twig Templates for PDF generation
           id.label:            Id
           generator.label:     PDF Generator
+          entity_name.label:   Entity
         privilege:
             category.dmkclub_data.label: DMKClub Daten
             export.download: Dateien herunterladen

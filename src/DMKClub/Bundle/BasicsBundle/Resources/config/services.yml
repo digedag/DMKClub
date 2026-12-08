@@ -11,11 +11,21 @@ services:
           - '@knp_gaufrette.filesystem_map'
           - 'dmkclub_pdfexport'
 
-    DMKClub\Bundle\BasicsBundle\PDF\Manager:
-        public: true
+    DMKClub\Bundle\BasicsBundle\PDF\HtmlPdfRenderer:
         arguments:
             - "@qipsius.tcpdf"
             - "@twig"
+
+    DMKClub\Bundle\BasicsBundle\PDF\Generator\DefaultPdfGenerator:
+        arguments:
+            - '@DMKClub\Bundle\BasicsBundle\PDF\HtmlPdfRenderer'
+        tags:
+            - { name: dmkclub_basics.pdfgenerator }
+
+    DMKClub\Bundle\BasicsBundle\PDF\Manager:
+        public: true
+        arguments:
+            - '@DMKClub\Bundle\BasicsBundle\PDF\HtmlPdfRenderer'
             - "@oro_importexport.file.file_manager"
             - '@oro_importexport.file_manager'
             - "@logger"
