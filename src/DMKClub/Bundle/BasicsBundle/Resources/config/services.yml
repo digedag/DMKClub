@@ -16,7 +16,7 @@ services:
             - "@qipsius.tcpdf"
             - "@twig"
 
-    DMKClub\Bundle\BasicsBundle\PDF\Generator\DefaultPdfGenerator:
+    DMKClub\Bundle\BasicsBundle\PDF\Generator\GenericPdfGenerator:
         arguments:
             - '@DMKClub\Bundle\BasicsBundle\PDF\HtmlPdfRenderer'
         tags:

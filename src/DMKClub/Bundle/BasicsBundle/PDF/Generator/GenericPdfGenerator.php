@@ -7,9 +7,9 @@ use DMKClub\Bundle\BasicsBundle\PDF\GeneratorInterface;
 use DMKClub\Bundle\BasicsBundle\PDF\HtmlPdfRenderer;
 
 /**
- * Generic HTML-to-PDF generator.
+ * Generic HTML-to-PDF generator. It is not bound to a specific entity.
  */
-class DefaultPdfGenerator implements GeneratorInterface
+class GenericPdfGenerator implements GeneratorInterface
 {
     private ?\TCPDF $combinedPdf = null;
 
@@ -19,12 +19,12 @@ class DefaultPdfGenerator implements GeneratorInterface
 
     public function getName(): string
     {
-        return 'default';
+        return 'generic';
     }
 
     public function getLabel(): string
     {
-        return 'Standard (HTML → PDF)';
+        return 'Allgemein (HTML → PDF)';
     }
 
     public function execute(TwigTemplate $twigTemplate, $filename, array $context = []): void
